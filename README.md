@@ -1,55 +1,113 @@
 # A hidden permutation is an entanglement hub
 
-**A theorem about tensors, valid in every characteristic, that isolates the mechanism behind the
-"reflection" step of OpenAI's proof of the extended Riemann hypothesis and identifies it with a
-familiar phenomenon of quantum information.**
+**A theorem about tensors, valid over every field and for every spectral point, that isolates the
+mechanism behind the "reflection" step of OpenAI's proof of the extended Riemann hypothesis and
+identifies it with a familiar phenomenon of quantum information.**
 
 In December 2026 OpenAI released a manuscript, with a Lean formalization, of a proof of the Riemann
 hypothesis for all Dedekind zeta functions. Its lower bound has one engine: revealing a *permuted*
 copy of a word costs as much as if the copy sat at a mirror image, across the line where the
 permutation is known.
 
-This repository states that engine as a self-contained theorem, proves it with standard tools,
-extends it to every alphabet and every field at the explicitly known spectral points, and explains it:
-**a coherently controlled permutation turns its control into a hub.** Every wire from the data to the
-output is routed through the site that holds the permutation, and what the two ends still share
-directly is only the letter counts of the word.
+This repository states that engine as a self-contained theorem and proves it with two explicit
+restrictions, for every alphabet, every field and every spectral point, when the permutation is held
+at one site and the words are shared by any sets of sites. It explains it: **a coherently controlled
+permutation turns its control into a hub.** Every wire from the data to the output is routed through
+the site that holds the permutation, and what the two ends still share directly is only the letter
+counts of the word. Finally it locates the exact place where the manuscript, which spreads the
+permutation over a whole region, goes beyond what ranks can certify, and measures by how much.
 
 Every number below is reproduced by a script in `scripts/`.
 
 ## The theorem
 
-Three sites. $`K`$ holds a word $`Y\in[q]^n`$, $`S`$ holds a permutation $`\pi\in S_n`$, and $`V`$ holds
-the permuted word:
+A word $`Y\in[q]^n`$ is copied on a finite set $`A`$ of sites, a permutation $`\pi\in S_n`$ is held at
+one site $`S`$, and the permuted word $`\pi Y`$ is copied on a finite set $`B`$ of sites:
 
 ```math
-T_n=\sum_{\pi\in S_n}\ \sum_{Y\in[q]^n} e_Y\otimes e_\pi\otimes e_{\pi Y}.
+T_n(A;S;B)=\sum_{\pi\in S_n}\ \sum_{Y\in[q]^n} e_Y^{\otimes A}\otimes e_\pi\otimes e_{\pi Y}^{\otimes B}.
 ```
+
+With one data site $`K`$ and one output site $`V`$ this is
+$`T_n=\sum_{\pi,Y}e_Y\otimes e_\pi\otimes e_{\pi Y}`$. A site may belong to both $`A`$ and $`B`$, and
+$`S`$ may be one of them.
 
 A *spectral point* $`F`$ (Strassen) is monotone under local linear maps, multiplicative on tensor
-products and additive on direct sums. A wire of dimension $`D`$ between two sites has $`F=D^{d}`$; the
-exponent $`d`$ is the *distance* between the two sites as seen by $`F`$. OpenAI's manuscripts call
-$`\log F`$, suitably scaled, a *price*.
+products and additive on direct sums. A label of dimension $`D`$ copied on a set $`X`$ of sites, a
+*diagonal*, has $`F=D^{W(X)}`$; the exponent $`W(X)`$ is the *width* of $`X`$ as seen by $`F`$. On two
+sites the diagonal is a *wire* and its width is the *distance* $`d(i,j)`$ between them. OpenAI's
+manuscripts call $`\log F`$, suitably scaled, a *price*. Below $`A\cup S`$ means $`A`$ with the site
+$`S`$ added.
 
-**Theorem 1 (characteristic zero).** For every spectral point $`F`$ on the three sites,
+**Theorem 1 (every field, every spectral point).** Over any field, for any $`q\ge 2`$, any finite sets
+$`A,B`$ and any spectral point $`F`$,
 
 ```math
-\log F(T_n)=\big(d(S,K)+d(S,V)\big)\,n\log q+O(\log n).
+\big(W(A\cup S)+W(B\cup S)\big)\log d_n\ \le\ \log F\big(T_n(A;S;B)\big)\ \le\ \big(W(A\cup S)+W(B\cup S)\big)\,n\log q ,
 ```
 
-**Theorem 2 (every field, every alphabet).** Over any field and for any $`q\ge 2`$, the same formula
-holds to leading order, $`\big(d(S,K)+d(S,V)\big)\,n\log q+o(n)`$, at every edge support functional.
-These are the explicit spectral points known over arbitrary fields.
+where $`d_n\ge q^n/(n+1)^{(q-1)(q+2)/2}`$ is the largest dimension of a Specht module with at most
+$`q`$ rows. The two sides differ by $`O(\log n)`$. For single sites,
+
+```math
+\log F(T_n)=\big(d(S,K)+d(S,V)\big)\,n\log q-O(\log n).
+```
+
+**Theorem 2 (exact formula in characteristic zero).** For single sites, in characteristic zero or
+larger than $`n`$,
+
+```math
+F(T_n)=\sum_{\lambda\vdash n,\ \le q\ \mathrm{rows}} d_\lambda^{\,d(S,K)+d(S,V)}\ m_\lambda^{\,d(K,V)} ,
+```
+
+where $`d_\lambda`$ is the number of standard tableaux of shape $`\lambda`$ and $`m_\lambda`$ the number
+of semistandard ones with entries in $`[q]`$.
 
 In words: the price of the permuted copy is the length of the **detour through the control**. A direct
 wire from $`K`$ to $`V`$ would cost $`d(K,V)\,n\log q`$; hiding the permutation at $`S`$ replaces it by
-two wires, $`K`$ to $`S`$ and $`S`$ to $`V`$.
+two wires, $`K`$ to $`S`$ and $`S`$ to $`V`$. With shared words the two wires become two diagonals, one
+on the data sites and the control, one on the output sites and the control.
 
 ## Proofs
 
-**Theorem 1.** $`T_n`$ is the structure tensor of the action of the group algebra of $`S_n`$ on
-$`(k^q)^{\otimes n}`$. By Wedderburn's theorem and Schur–Weyl duality it is, up to invertible maps on
-each leg and a zero part,
+**Theorem 1, upper bound.** Take a diagonal of dimension $`q^n`$ on $`A\cup S`$ and another on
+$`B\cup S`$. The site $`S`$ then holds a pair of words $`(Y,Z)`$. Applying there the linear map
+$`e_Y\otimes e_Z\mapsto\sum_{\pi:\,\pi Y=Z}e_\pi`$ gives $`T_n(A;S;B)`$.
+
+**Theorem 1, lower bound.** Fix a partition $`\lambda`$ of $`n`$ with at most $`q`$ rows and let
+$`T_1,\dots,T_d`$ be the standard tableaux of shape $`\lambda`$, so $`d=d_\lambda`$. Let $`Y_i`$ be the word
+whose letter at position $`x`$ is the row of $`x`$ in $`T_i`$.
+
+*Lemma.* Over every field the $`d^2`$ vectors $`w_{ij}=\sum_{\pi:\,\pi Y_i=Y_j}e_\pi`$ are linearly
+independent.
+
+Given the lemma, project one site of $`A`$ onto the words $`Y_i`$ and one site of $`B`$ onto the words
+$`Y_j`$. The tensor becomes $`\sum_{i,j}e_{Y_i}^{\otimes A}\otimes w_{ij}\otimes e_{Y_j}^{\otimes B}`$. A linear
+map at $`S`$ sending $`w_{ij}`$ to $`e_i\otimes e_j`$ turns it into the product of a diagonal of dimension
+$`d`$ on $`A\cup S`$ and one on $`B\cup S`$. Take $`\lambda`$ with $`d_\lambda`$ largest. The estimate for
+$`d_n`$ follows from $`\sum_\lambda d_\lambda m_\lambda=q^n`$, a sum of at most $`(n+1)^{q-1}`$ terms with
+$`m_\lambda\le(n+1)^{q(q-1)/2}`$.
+
+*Proof of the lemma.* For standard tableaux $`U,U'`$ let $`\pi_{UU'}`$ be the permutation carrying
+$`U`$ to $`U'`$ entry by entry, and $`C_U`$ the column group of $`U`$. For a function $`f`$ on $`S_n`$ put
+
+```math
+\Phi_{UU'}(f)=\sum_{\sigma\in C_U}\mathrm{sgn}(\sigma)\,f\big(\pi_{UU'}\,\sigma^{-1}\big).
+```
+
+Read $`w_{ij}`$ as the function $`\pi\mapsto[\pi Y_i=Y_j]`$. A direct computation with polytabloids gives
+$`\Phi_{UU'}(w_{ij})=c_{Ui}\,c_{U'j}`$, where $`c_{Ui}`$ is the coefficient of the tabloid of $`T_i`$ in the
+polytabloid of $`U`$. The matrix $`(c_{Ui})`$ is unitriangular for the dominance order; this is the
+classical proof that standard polytabloids are independent over every field (James). So the matrix
+of the numbers $`\Phi_{UU'}(w_{ij})`$ has determinant $`\pm1`$ over the integers, and the $`w_{ij}`$ are
+independent over every field.
+
+Both restrictions have integer coefficients. No semisimplicity is used, which is why the
+characteristic does not matter.
+
+**Theorem 2.** For single sites, $`T_n`$ is the structure tensor of the action of the group algebra of
+$`S_n`$ on $`(k^q)^{\otimes n}`$. By Wedderburn's theorem and Schur–Weyl duality it is, up to invertible
+maps on each leg and a zero part,
 
 ```math
 T_n\ \cong\ \bigoplus_{\lambda\vdash n,\ \le q\ \mathrm{rows}}\langle d_\lambda,d_\lambda,m_\lambda\rangle ,
@@ -63,25 +121,21 @@ matrices. A matrix multiplication tensor is a product of three wires, so
 F(T_n)=\sum_\lambda d_\lambda^{\,d(S,K)+d(S,V)}\ m_\lambda^{\,d(K,V)} .
 ```
 
-There are polynomially many $`\lambda`$, each $`m_\lambda`$ is polynomial in $`n`$, and the largest
-$`d_\lambda`$ is $`q^{\,n-O(\log n)}`$ because $`\sum_\lambda d_\lambda m_\lambda=q^n`$. The same proof works in
-characteristic larger than $`n`$.
+The same proof works in characteristic larger than $`n`$.
 
-**Theorem 2.** In characteristic $`p\le n`$ the group algebra is not semisimple and the decomposition
-above is not available. Two recent theorems take its place.
+**Positive characteristic and simple modules.** In characteristic $`p\le n`$ the group algebra is not
+semisimple and the decomposition of Theorem 2 is not available; Theorem 1 does not need it. A second
+route gives the same leading term and shows what the simple modules do.
 
-- *Upper bound.* A support functional with weights $`\theta`$ is at most the product of the three
-  flattening ranks raised to the powers $`\theta`$. The ranks of $`T_n`$ are at most $`q^{2n},q^n,q^n`$
-  over any field, which gives exactly $`\big(d(S,K)+d(S,V)\big)\,n\log q`$.
-- *Lower bound.* Let $`D`$ be a simple constituent of dimension $`m`$ of the $`S_n`$-module
-  $`(k^q)^{\otimes n}`$. It is absolutely simple, so the group algebra maps onto all $`m\times m`$
-  matrices acting on $`D`$, and $`T_n`$ restricts to $`\langle m,m,1\rangle`$. By the theorem of
-  Alman, Li and Pratt the edge support functionals are spectral points over every field, so their value
-  on $`T_n`$ is at least $`m^{\,d(S,K)+d(S,V)}`$.
-- *Size of the largest constituent.* Coulembier, Ostrik and Tubbenhauer prove that the number $`b_n`$ of
-  indecomposable summands of $`V^{\otimes n}`$ satisfies $`b_n^{1/n}\to\dim V`$ for $`GL_q`$ over any field,
-  and that here $`b_n`$ is the sum of the dimensions of the simple modules $`D_\lambda`$ with at most $`q`$
-  rows. There are at most $`(n+1)^q`$ of them, so the largest has dimension $`q^{\,n-o(n)}`$.
+- Let $`D`$ be a simple constituent of dimension $`m`$ of the $`S_n`$-module $`(k^q)^{\otimes n}`$. It is
+  absolutely simple, so the group algebra maps onto all $`m\times m`$ matrices acting on $`D`$, and
+  $`T_n`$ restricts to $`\langle m,m,1\rangle`$: two wires of dimension $`m`$ through $`S`$.
+- Coulembier, Ostrik and Tubbenhauer prove that the number $`b_n`$ of indecomposable summands of
+  $`V^{\otimes n}`$ satisfies $`b_n^{1/n}\to\dim V`$ for $`GL_q`$ over any field, and that here $`b_n`$ is
+  the sum of the dimensions of the simple modules $`D_\lambda`$ with at most $`q`$ rows. There are at
+  most $`(n+1)^q`$ of them, so the largest simple constituent also has dimension $`q^{\,n-o(n)}`$.
+- Alman, Li and Pratt prove that the edge support functionals are spectral points over every field.
+  So over every field there are explicit spectral points with both distances positive.
 
 For the binary alphabet in characteristic 2 everything is explicit:
 
@@ -138,15 +192,17 @@ What this says:
   survives between $`K`$ and $`V`$ lives exactly on the $`GL_q`$ multiplicity space, the quantum version
   of the type. For $`q=2`$ it carries about $`\tfrac32\log_2 n`$ bits.
 - **The price is the entanglement structure.** A spectral point charges a pair by the distance between
-  its ends. Two large pairs anchored at $`S`$ and a negligible pair from $`K`$ to $`V`$ give Theorem 1.
+  its ends. Two large pairs anchored at $`S`$ and a negligible pair from $`K`$ to $`V`$ give the detour
+  formula.
 - **The process is reversible for whoever holds the control.** Undoing the controlled permutation needs
   $`S`$; without it the data and the output are decoupled. This is the mechanism of a private channel
   with permutations as keys.
 
-**Positive characteristic.** There are no states over a finite field, but Theorem 2 says the routing
-survives. The rate at which matrix multiplication, that is pairs through the hub, can be extracted is
-the growth rate of the number of indecomposable summands of tensor powers. A theorem on tensor
-categories in positive characteristic does the work that Schur–Weyl duality does over the complex numbers.
+**Positive characteristic.** There are no states over a finite field, but Theorem 1 says the routing
+survives: the two links through the hub are extracted by maps with integer coefficients, at the rate
+of the Specht modules. The rate at which the simple modules extract matrix multiplication is the
+growth rate of the number of indecomposable summands of tensor powers, a theorem on tensor categories
+in positive characteristic.
 
 **An observation.** For the binary alphabet in characteristic 2 the constituents attached to the tilting
 module $`T(2^k-1)`$ grow at rate $`2\cos(\pi/2^{k+1})`$: 1.4142, 1.8478, 1.9616, 1.9904 for $`k=1,2,3,4`$,
@@ -155,30 +211,72 @@ quantum $`SL_2`$ at roots of unity, in line with the higher Verlinde categories 
 Ostrik, which are built from the same tilting modules. Sector by sector, the routing rates of the hub
 look like quantum dimensions.
 
-## What it gives for the proof of the extended Riemann hypothesis
+## Where this sits in the proof of the extended Riemann hypothesis
 
-- **The gain of the reflection step, derived directly.** The manuscript's lower bound rests on the
-  increase in price when a permuted copy is revealed while the permutation is held elsewhere. In the
-  base configuration (one data site, one control site, one output site) Theorems 1 and 2 give that
-  increase for every alphabet $`q`$, in characteristic zero for all spectral points and in characteristic
-  $`q`$ at the edge points.
-- **The reflection formula is the reflection principle.** The manuscript charges the distance from the
-  data to the mirror image of the output. That is the length of the shortest path from the data to the
-  output touching the line where the permutation is known: the shortest detour through the control.
-- **Its worked values.** Data and control at the origin, output at $`(-1,1)`$: detour $`\sqrt2`$. Data
-  already present at the output site, control on the horizontal axis: only the control travels, distance 1.
-- **Its two "pages".** The manuscript realises the gain in a space made of two copies of the plane glued
-  where the permutation is known. In the picture above the two pages are the two links, $`K`$ to $`S`$
-  and $`S`$ to $`V`$, and the glued line is the hub.
+**The tensor.** In the manuscript's section "Reflection by a controlled permutation" the *twist* of a
+wire is exactly $`T_n`$, with the permutation copied on a set of points, the controller. The twist of a
+diagonal is $`T_n(A;S;B)`$. The lemma "Wire witness" gives the value of the twisted wire, and the
+reflection formula for diagonals is deduced from that lemma by geometry.
 
-**Roadmap.** The manuscript uses labels shared by several sites and price systems in the plane over
-$`\mathbb{F}_q`$. The next steps on this line are: the shared-label version of Theorem 1, where the detour
-should become the shortest path through the whole control locus; Theorem 2 beyond the edge points; and
-the same treatment for the other controlled operation of the lower bound, multiplication by a bit.
+**One-point controller.** When the permutation is held at a single point $`O`$, Theorem 1 gives the
+value of every twisted diagonal for every spectral point over every field, in particular for the
+manuscript's price over $`\mathbb{F}_q`$. Per lane it is
+
+```math
+\big(W(A\cup O)+W(B\cup O)\big)\log q .
+```
+
+In the manuscript's picture these are two *pages*, two copies of the plane, glued at the single point
+$`O`$: every path from one page to the other passes through the hub.
+
+- A wire between the two copies of $`a=(0,1)`$: $`2\log q`$, the value of "Wire witness".
+- Data and controller at the origin, output at $`V=(-1,1)`$: $`\sqrt2\,\log q`$.
+- Data at the origin and at $`V`$, permuted copy added at $`V`$: the increment is again $`\sqrt2\,\log q`$.
+
+**Extended controller.** The manuscript holds the permutation on a set $`S`$ of positive width, on and
+below the horizontal axis, as its later construction requires. The pages are then glued along a whole
+interval, and the value is the width of the data together with the *mirror image* of the output.
+
+- *Upper bound.* Copying the permutation on more points can only lower the value, once the price
+  $`W(S)\log n!`$ of the copies is subtracted. So Theorem 1 at any point of the hull of $`S`$ is an upper
+  bound. For a wire the best one is the shortest path from the data to the output through the
+  controller, which by the reflection principle is the distance to the mirror image.
+- *Rank cap.* A lower bound proved by exhibiting diagonals and wires inside a tensor $`T`$ is at most
+  the integral, over the lines $`\ell`$ of the plane, of the logarithm of the flattening rank of $`T`$
+  across $`\ell`$. Indeed the flattening rank is monotone and multiplicative, a diagonal of dimension
+  $`D`$ on $`X`$ has rank $`D`$ exactly across the lines that separate $`X`$, and those lines have measure
+  $`W(X)`$ (Crofton's formula). For the twisted wire with both ends at $`a`$ the cap is
+  $`W(S)\log n!+2\,W(a\mid S)\,n\log q`$, where $`W(a\mid S)=W(S\cup a)-W(S)`$.
+- *The manuscript is above the cap.* Per lane, in units of $`\log q`$:
+
+  | Example | Rank cap | Manuscript | One-point controller |
+  | --- | --- | --- | --- |
+  | Twisted wire, controller on $`[-1,1]`$ | 0.83 | 2 | 2 |
+  | Twisted wire, controller on $`[-3,3]`$ | 0.32 | 2 | 2 |
+  | Data at $`O`$ and $`V`$, copy added at $`V`$, controller on $`[-1,1]`$ | 0.62 | 1 | 1.41 |
+  | Same, controller on $`[-10,10]`$ | 0.05 | 1 | 1.41 |
+
+  The excess is supplied by the manuscript's lemma "Controlled vectors", a statement about the geometry
+  of its price that no diagonal inside the tensor witnesses.
+- *The value depends on the price.* Over the complex numbers, take the three sites $`(-T,0)`$, $`(T,0)`$
+  and $`a`$, and the quantum functional of Christandl, Vrana and Zuiddam with the same three distances.
+  It gives the twisted wire exactly the rank cap: it is at most the product of the flattening ranks
+  raised to its weights, and at least the value read from the entropies of the state itself, which
+  agree to leading order. With a one-point controller every spectral point gives the same value
+  (Theorem 1). With an extended controller the manuscript's planar price and the quantum functional
+  separate, by $`2\,(1-W(a\mid S))\log q`$ per lane.
+
+So the reflection step splits in two. The routing through the hub is elementary and universal. The
+passage from a point to a line of controllers is where the manuscript uses its Euclidean price, and
+the table measures by how much.
+
+**Roadmap.** Decide, for an extended controller, which spectral points give the reflected width and
+which give the rank cap. Give the same treatment to the other controlled operation of the manuscript's
+lower bound, multiplication by a bit. Formalize Theorem 1, whose proof is elementary, in Lean.
 
 ## Why the control is a hub: non-commutativity
 
-The proof of Theorem 1 uses nothing special about permutations.
+The exact formula of Theorem 2 uses nothing special about permutations.
 
 **Proposition.** Let a finite group $`G`$ act linearly on $`M`$ over a field where the group algebra is
 split semisimple, and let $`T=\sum_{g,x}e_x\otimes e_g\otimes e_{gx}`$. Then $`T`$ is a direct sum of
@@ -199,16 +297,20 @@ irreducible representations involved.
 
 | Statement | Status | Check |
 | --- | --- | --- |
-| Theorem 1 | proved above | `01_hub_formula.py`: Schur–Weyl bookkeeping; flattening ranks for $`q=2`$, $`n\le5`$ and $`q=3`$, $`n\le4`$ |
-| Theorem 2 | proved above from two published theorems | `02_every_characteristic.py`: the binary case in characteristic 2, simple modules computed directly for $`n\le13`$ |
-| Entanglement formulas | consequence of Theorem 1 | `03_entanglement.py`: exact second and third moments of the control, nine cases |
+| Theorem 1 | proved above | `06_general_case.py`: the lemma in characteristic 0, 2 and 3 for eight shapes up to $`n=6`$; the identity of its proof; the size of $`d_n`$ |
+| Theorem 2 | proved above | `01_hub_formula.py`: Schur–Weyl bookkeeping; flattening ranks for $`q=2`$, $`n\le5`$ and $`q=3`$, $`n\le4`$ |
+| Simple constituents in positive characteristic | Coulembier, Ostrik, Tubbenhauer (cited) | `02_every_characteristic.py`: the binary case in characteristic 2, simple modules computed directly for $`n\le13`$ |
+| Entanglement formulas | consequence of Theorem 2 | `03_entanglement.py`: exact second and third moments of the control, nine cases |
 | Rates $`2\cos(\pi/2^{k+1})`$ | numerical observation | `02_every_characteristic.py`, $`k\le4`$ |
-| Proposition on group actions | same proof as Theorem 1 | `04_abelian_control.py`: cyclic shifts |
+| Proposition on group actions | same proof as Theorem 2 | `04_abelian_control.py`: cyclic shifts |
 | Reflection principle and worked values | elementary | `05_reflection.py` |
+| Rank cap and the table | proved above | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$; the widths |
+| Quantum functional at the rank cap | from its definition and the entropies of the state | `06_general_case.py`: entropy against log rank |
+| Values of the manuscript with an extended controller | OpenAI's manuscript (cited, not re-proved here) | — |
 | Edge support functionals are spectral points over every field | Alman, Li, Pratt | cited |
-| Growth of the number of summands | Coulembier, Ostrik, Tubbenhauer | cited |
 
-We did not find Theorems 1 and 2 or the entanglement reading in the literature; the ingredients are standard.
+We did not find Theorems 1 and 2, the rank cap comparison or the entanglement reading in the literature;
+the ingredients are standard.
 
 ## Reproducing the checks
 
@@ -222,7 +324,10 @@ python scripts/run_all.py
 
 - OpenAI, *The extended Riemann hypothesis for Dedekind zeta functions*,
   [paper](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf);
-  the reflection step is its section "Reflection by a controlled permutation".
+  the reflection step is its section "Reflection by a controlled permutation", with the lemmas
+  "Controlled vectors" and "Wire witness" and the corollary on reflected diagonals.
+- G. D. James, *The Representation Theory of the Symmetric Groups*, Lecture Notes in Mathematics 682,
+  Springer, 1978: standard polytabloids and the dominance order.
 - OpenAI, [*Euclidean geometry in the asymptotic spectrum of tensors*](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf).
 - A. Sutherland, [*The extended Riemann hypothesis: verification status*](https://math.mit.edu/~drew/erh).
 - J. Alman, B. Li, K. Pratt, [*The edge of the asymptotic spectrum of tensors*](https://arxiv.org/abs/2604.01386).
