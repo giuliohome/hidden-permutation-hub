@@ -10,8 +10,9 @@ Part 1. The independence lemma behind Theorem 1. For a shape lam with standard t
         The ranks are also computed directly in characteristic 0, 2 and 3.
 Part 2. Size of the largest Specht module with at most q rows: q^n up to a polynomial factor.
 Part 3. Flattening ranks of the smallest example with an extended controller.
-Part 4. The rank cap against the values stated in OpenAI's manuscript.
-Part 5. Over the complex numbers the quantum functional of the same triangle sits at the rank cap.
+Part 4. What wires inside the tensor can certify (the integral over lines of the log flattening
+        rank), against the values stated in OpenAI's manuscript.
+Part 5. Entropy of the two ends against the log of the flattening rank (used by Theorem 3).
 """
 import itertools
 import math
@@ -203,7 +204,7 @@ for q, n in [(2, 3), (2, 4), (3, 3)]:
           f"lines cutting the controller = {fact} or {fact * q ** n}: PASS over a large prime and over F_{q}")
 
 print()
-print("Part 4. Rank cap against the manuscript, per lane, in units of log q")
+print("Part 4. What wires inside the tensor can certify, against the manuscript (per lane, units of log q)")
 
 
 def half_perimeter(points):
@@ -233,7 +234,7 @@ def half_perimeter(points):
 
 O, a, V, V_mirror = (0.0, 0.0), (0.0, 1.0), (-1.0, 1.0), (-1.0, -1.0)
 print("  twisted wire, both ends at a=(0,1), controller on {(-T,0), O, (T,0)}")
-print("  T       rank cap 2*W(a|S)   manuscript   one-point controller (Theorem 1)")
+print("  T       wires: 2*W(a|S)     manuscript   one-point controller (Theorem 1)")
 for T in (0.0, 0.5, 1.0, 3.0, 10.0):
     S = [(-T, 0.0), O, (T, 0.0)]
     cap = 2 * (half_perimeter(S + [a]) - half_perimeter(S))
@@ -241,7 +242,7 @@ for T in (0.0, 0.5, 1.0, 3.0, 10.0):
     one_point = 2 * math.dist(O, a)
     print(f"  {T:<7} {cap:<19.4f} {2.0:<12.4f} {one_point:.4f}")
 print("  mirror example, data at O and V=(-1,1), permuted copy added at V")
-print("  T       rank cap W(V|S)     manuscript   one-point controller (Theorem 1)")
+print("  T       wires: W(V|S)       manuscript   one-point controller (Theorem 1)")
 for T in (1.0, 3.0, 10.0):
     S = [(-T, 0.0), O, (T, 0.0)]
     cap = half_perimeter(S + [V]) - half_perimeter(S)

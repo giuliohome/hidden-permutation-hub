@@ -14,8 +14,12 @@ restrictions, for every alphabet, every field and every spectral point, when the
 at one site and the words are shared by any sets of sites. It explains it: **a coherently controlled
 permutation turns its control into a hub.** Every wire from the data to the output is routed through
 the site that holds the permutation, and what the two ends still share directly is only the letter
-counts of the word. Finally it locates the exact place where the manuscript, which spreads the
-permutation over a whole region, goes beyond what ranks can certify, and measures by how much.
+counts of the word.
+
+The manuscript copies the permutation over a whole region, and there the same law holds in a sharper
+form: **the wire must touch the hull of the controller**. We prove this law for all the classical
+prices, which live on trees. The manuscript proves it for its Euclidean price, which lives in the
+plane, and its reflection formula is that case.
 
 Every number below is reproduced by a script in `scripts/`.
 
@@ -62,6 +66,32 @@ F(T_n)=\sum_{\lambda\vdash n,\ \le q\ \mathrm{rows}} d_\lambda^{\,d(S,K)+d(S,V)}
 
 where $`d_\lambda`$ is the number of standard tableaux of shape $`\lambda`$ and $`m_\lambda`$ the number
 of semistandard ones with entries in $`[q]`$.
+
+**Theorem 3 (classical prices, any controller).** Over the complex numbers, let $`F`$ be a quantum
+functional of Christandl, Vrana and Zuiddam, with weights on a non-crossing family of cuts of the
+sites. Such an $`F`$ is realized by a tree: the sites are vertices, the cuts are the edges and the
+weights their lengths, and the width of a set of sites is the length of the subtree it spans. Let
+every site hold any of the three labels $`Y`$, $`\pi`$, $`\pi Y`$, each label being held somewhere, and
+call *controller* the set $`C`$ of sites that hold the permutation. Then
+
+```math
+\log F(T_n)=W(C)\,\log n!\;+\;W_{\bowtie}\;n\log q\;-\;O(\log n),
+```
+
+where $`W_{\bowtie}`$ is the length spanned by the data sites on one copy of the tree and the output
+sites on a second copy, the two copies being glued along the hull of the controller, that is the
+subtree spanned by $`C`$. For one data site $`K`$ and one output site $`V`$,
+
+```math
+W_{\bowtie}=\min_{h\,\in\,\mathrm{hull}(C)}\big(d(K,h)+d(h,V)\big).
+```
+
+**The law.** Theorems 1 and 3 are two cases of one statement. *The price of a hidden permutation is
+the length of the shortest path from the data to the output that touches the hull of its controller,
+measured in the space that realizes the price.* With shared words it is the width of the data and the
+output in two copies of that space glued along the hull. Theorem 1 is the case of a one-point
+controller in any space. Theorem 3 is the case of a tree with any controller. The reflection formula
+of OpenAI's manuscript is the case of the Euclidean plane.
 
 In words: the price of the permuted copy is the length of the **detour through the control**. A direct
 wire from $`K`$ to $`V`$ would cost $`d(K,V)\,n\log q`$; hiding the permutation at $`S`$ replaces it by
@@ -122,6 +152,27 @@ F(T_n)=\sum_\lambda d_\lambda^{\,d(S,K)+d(S,V)}\ m_\lambda^{\,d(K,V)} .
 ```
 
 The same proof works in characteristic larger than $`n`$.
+
+**Theorem 3.** Two facts about $`F`$ reduce the statement to one cut at a time. First, $`F`$ is at most
+the product over the cuts of the flattening ranks raised to the weights; Vrana and Zuiddam prove that
+$`F`$ is the largest spectral point below this product. Second, $`\log F`$ is at least the weighted sum
+of the entropies of the normalized tensor across the cuts; this follows from the definition of $`F`$
+through isotypic projections, because the Schur–Weyl measure of a state concentrates on its spectrum.
+Across one cut:
+
+- If both sides hold the permutation, the rank is $`n!`$ when all the words are on one side and
+  $`n!\,q^n`$ otherwise, and the spectrum is flat.
+- If one side holds no permutation, it holds no word, one word or both. The rank is $`1`$ or $`q^n`$
+  with a flat spectrum, or, with both words, the number of pairs of words of equal type when the other
+  side holds a word, and $`\sum_\lambda d_\lambda^2`$ when it holds only the permutation. In these two
+  cases the entropies are $`n\log q+\mathbb{E}\,\log N_{\mathrm{type}}`$ and
+  $`H(p)+2\,\mathbb{E}_p\log d_\lambda`$. Ranks and entropies are all $`2n\log q-O(\log n)`$.
+
+So an edge of the tree contributes $`\log n!`$ exactly when it lies in the hull of the controller. An
+edge of the hull contributes $`n\log q`$ when there are words on both of its sides. An edge outside the
+hull contributes $`n\log q`$ for each of the two words held on its side away from the controller. This
+is the count of the edges spanned by the data on one copy of the tree and the output on the other,
+when the two copies are glued along the hull.
 
 **Positive characteristic and simple modules.** In characteristic $`p\le n`$ the group algebra is not
 semisimple and the decomposition of Theorem 2 is not available; Theorem 1 does not need it. A second
@@ -215,12 +266,24 @@ look like quantum dimensions.
 
 **The tensor.** In the manuscript's section "Reflection by a controlled permutation" the *twist* of a
 wire is exactly $`T_n`$, with the permutation copied on a set of points, the controller. The twist of a
-diagonal is $`T_n(A;S;B)`$. The lemma "Wire witness" gives the value of the twisted wire, and the
-reflection formula for diagonals is deduced from that lemma by geometry.
+diagonal is the tensor with shared words. The lemma "Wire witness" gives the value of the twisted wire,
+and the reflection formula for diagonals is deduced from that lemma by geometry.
+
+**The law in three worlds.**
+
+| Price | Space that realizes it | Controller | Proved by |
+| --- | --- | --- | --- |
+| Any spectral point over any field | any | one point | Theorem 1 |
+| Quantum functionals over the complex numbers | a tree | any set of sites | Theorem 3 |
+| The Euclidean price of the manuscript over $`\mathbb{F}_q`$ | the plane | on and below a line, with data and output above its part on the line | the manuscript: "Wire witness" and the corollary on reflected diagonals |
+
+In each row the price of the permuted copy is the shortest path from the data to the output through
+the hull of the controller. In the plane, with the controller on a line, that path is the distance to
+the mirror image, by the reflection principle. This is the manuscript's formula.
 
 **One-point controller.** When the permutation is held at a single point $`O`$, Theorem 1 gives the
 value of every twisted diagonal for every spectral point over every field, in particular for the
-manuscript's price over $`\mathbb{F}_q`$. Per lane it is
+manuscript's price. Per lane it is
 
 ```math
 \big(W(A\cup O)+W(B\cup O)\big)\log q .
@@ -232,47 +295,47 @@ $`O`$: every path from one page to the other passes through the hub.
 - A wire between the two copies of $`a=(0,1)`$: $`2\log q`$, the value of "Wire witness".
 - Data and controller at the origin, output at $`V=(-1,1)`$: $`\sqrt2\,\log q`$.
 - Data at the origin and at $`V`$, permuted copy added at $`V`$: the increment is again $`\sqrt2\,\log q`$.
+  With the controller extended along the horizontal axis the manuscript's value is $`\log q`$, the
+  distance from $`V`$ to the axis.
 
-**Extended controller.** The manuscript holds the permutation on a set $`S`$ of positive width, on and
-below the horizontal axis, as its later construction requires. The pages are then glued along a whole
-interval, and the value is the width of the data together with the *mirror image* of the output.
+**The same distances in two spaces.** Put the controller at $`(-T,0)`$ and $`(T,0)`$ and both ends of
+the wire at $`a=(0,1)`$. The three distances are $`2T`$, $`\sqrt{T^2+1}`$ and $`\sqrt{T^2+1}`$. They fit
+in the plane. They also fit in a tripod, three legs of lengths $`T`$, $`T`$ and $`\sqrt{T^2+1}-T`$
+meeting at a point, which is the tree of the classical price with these distances. In the plane the
+hull of the controller is a segment, at distance 1 from $`a`$. In the tripod it is the path through
+the centre, at distance $`\sqrt{T^2+1}-T`$ from $`a`$.
 
-- *Upper bound.* Copying the permutation on more points can only lower the value, once the price
-  $`W(S)\log n!`$ of the copies is subtracted. So Theorem 1 at any point of the hull of $`S`$ is an upper
-  bound. For a wire the best one is the shortest path from the data to the output through the
-  controller, which by the reflection principle is the distance to the mirror image.
-- *Rank cap.* A lower bound proved by exhibiting diagonals and wires inside a tensor $`T`$ is at most
-  the integral, over the lines $`\ell`$ of the plane, of the logarithm of the flattening rank of $`T`$
-  across $`\ell`$. Indeed the flattening rank is monotone and multiplicative, a diagonal of dimension
-  $`D`$ on $`X`$ has rank $`D`$ exactly across the lines that separate $`X`$, and those lines have measure
-  $`W(X)`$ (Crofton's formula). For the twisted wire with both ends at $`a`$ the cap is
-  $`W(S)\log n!+2\,W(a\mid S)\,n\log q`$, where $`W(a\mid S)=W(S\cup a)-W(S)`$.
-- *The manuscript is above the cap.* Per lane, in units of $`\log q`$:
+| $`T`$ | Tripod: distance to the hull | Classical value | Plane: distance to the hull | Euclidean value |
+| --- | --- | --- | --- | --- |
+| 0.5 | 0.62 | 1.24 | 1 | 2 |
+| 1 | 0.41 | 0.83 | 1 | 2 |
+| 3 | 0.16 | 0.32 | 1 | 2 |
+| 10 | 0.05 | 0.10 | 1 | 2 |
 
-  | Example | Rank cap | Manuscript | One-point controller |
-  | --- | --- | --- | --- |
-  | Twisted wire, controller on $`[-1,1]`$ | 0.83 | 2 | 2 |
-  | Twisted wire, controller on $`[-3,3]`$ | 0.32 | 2 | 2 |
-  | Data at $`O`$ and $`V`$, copy added at $`V`$, controller on $`[-1,1]`$ | 0.62 | 1 | 1.41 |
-  | Same, controller on $`[-10,10]`$ | 0.05 | 1 | 1.41 |
+Values are per lane, in units of $`\log q`$, after the price $`W(C)\log n!`$ of the controller. The
+classical values are Theorem 3; the Euclidean ones are the manuscript's. So a classical price and the
+Euclidean price that agree on every wire and every shared label among these three sites give the
+hidden permutation different values, and the law says which: twice the distance from the ends to the
+hull.
 
-  The excess is supplied by the manuscript's lemma "Controlled vectors", a statement about the geometry
-  of its price that no diagonal inside the tensor witnesses.
-- *The value depends on the price.* Over the complex numbers, take the three sites $`(-T,0)`$, $`(T,0)`$
-  and $`a`$, and the quantum functional of Christandl, Vrana and Zuiddam with the same three distances.
-  It gives the twisted wire exactly the rank cap: it is at most the product of the flattening ranks
-  raised to its weights, and at least the value read from the entropies of the state itself, which
-  agree to leading order. With a one-point controller every spectral point gives the same value
-  (Theorem 1). With an extended controller the manuscript's planar price and the quantum functional
-  separate, by $`2\,(1-W(a\mid S))\log q`$ per lane.
+Zhou observed that a Euclidean spectral point and a quantum functional with the same set weights can
+differ on general tensors. The hidden permutation is an explicit family where they do, with a formula
+on both sides. It is also a class of tensors with an exact formula at every classical spectral point,
+in the sense of the question he raises about structural classes.
 
-So the reflection step splits in two. The routing through the hub is elementary and universal. The
-passage from a point to a line of controllers is where the manuscript uses its Euclidean price, and
-the table measures by how much.
+**How the three cases are proved.** For a one-point controller, by two explicit restrictions. On
+trees, by flattening ranks and entropies, one cut at a time. In the plane, by the manuscript's
+argument, which uses the geometry of its price through the lemma "Controlled vectors": wires exhibited
+inside the tensor certify at most the tripod value, and the rest comes from the Euclidean price itself.
 
-**Roadmap.** Decide, for an extended controller, which spectral points give the reflected width and
-which give the rank cap. Give the same treatment to the other controlled operation of the manuscript's
-lower bound, multiplication by a bit. Formalize Theorem 1, whose proof is elementary, in Lean.
+**Conjecture.** The law holds for every spectral point in its complete space of nonpositive curvature;
+the manuscripts realize every spectral point in such a space. In the plane this would give the exact
+value also when the data and the output are not above the controller, where the manuscript proves an
+inequality.
+
+**Roadmap.** Prove or test the conjecture beyond trees and the plane. Give the same treatment to the
+other controlled operation of the manuscript's lower bound, multiplication by a bit. Formalize
+Theorem 1, whose proof is elementary, in Lean.
 
 ## Why the control is a hub: non-commutativity
 
@@ -304,13 +367,16 @@ irreducible representations involved.
 | Rates $`2\cos(\pi/2^{k+1})`$ | numerical observation | `02_every_characteristic.py`, $`k\le4`$ |
 | Proposition on group actions | same proof as Theorem 2 | `04_abelian_control.py`: cyclic shifts |
 | Reflection principle and worked values | elementary | `05_reflection.py` |
-| Rank cap and the table | proved above | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$; the widths |
-| Quantum functional at the rank cap | from its definition and the entropies of the state | `06_general_case.py`: entropy against log rank |
-| Values of the manuscript with an extended controller | OpenAI's manuscript (cited, not re-proved here) | — |
+| Theorem 3 | proved above from the definition of the quantum functionals and a theorem of Vrana and Zuiddam | `07_classical_prices.py`: flattening ranks for random assignments of the labels, 578 cuts; the tree bookkeeping on 3000 random trees; entropies against log ranks |
+| Tripod and plane table | elementary | `07_classical_prices.py` |
+| Wires inside the tensor certify at most the tripod value | flattening ranks are monotone and multiplicative; Crofton's formula | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$ |
+| The law in the Euclidean plane | OpenAI's manuscript (cited) | — |
+| The law for every spectral point | conjecture | — |
 | Edge support functionals are spectral points over every field | Alman, Li, Pratt | cited |
 
-We did not find Theorems 1 and 2, the rank cap comparison or the entanglement reading in the literature;
-the ingredients are standard.
+We did not find Theorems 1, 2 and 3, the law in this form or the entanglement reading in the
+literature; the ingredients are standard. That a Euclidean spectral point and a quantum functional
+with equal set weights can differ on general tensors is an observation of Zhou.
 
 ## Reproducing the checks
 
@@ -333,7 +399,11 @@ python scripts/run_all.py
 - J. Alman, B. Li, K. Pratt, [*The edge of the asymptotic spectrum of tensors*](https://arxiv.org/abs/2604.01386).
 - K. Coulembier, V. Ostrik, D. Tubbenhauer, [*Growth rates of the number of indecomposable summands in tensor powers*](https://arxiv.org/abs/2301.00885).
 - M. Christandl, P. Vrana, J. Zuiddam, [*Universal points in the asymptotic spectrum of tensors*](https://arxiv.org/abs/1709.07851).
-- P. Vrana, J. Zuiddam, [*The asymptotic spectrum of tensors is connected*](https://arxiv.org/abs/2611.34664).
+- P. Vrana, J. Zuiddam, [*The asymptotic spectrum of tensors is connected*](https://arxiv.org/abs/2611.34664):
+  the non-crossing upper quantum functionals are spectral points, each the largest one below the
+  weighted product of the flattening ranks.
+- H. Zhou, [*Asymptotic spectral geometry and the complexity of tensors*](https://arxiv.org/abs/2611.38525):
+  cut mixtures, Euclidean evaluations and open problems.
 - D. Benson, P. Etingof, V. Ostrik, [*New incompressible symmetric tensor categories in positive characteristic*](https://arxiv.org/abs/2003.10499).
 - Earlier notes on the introductory sketch of the manuscript: [rh-slopes-torsion-notes](https://github.com/giuliohome/rh-slopes-torsion-notes).
 
