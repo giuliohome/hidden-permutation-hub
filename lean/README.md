@@ -12,25 +12,19 @@ Main results: `PlanePrinciple.PlanePrice.price_eq_shortest_path` and
 
 ## Checking it
 
-Lean 4 `v4.37.0-rc1` with Mathlib (any recent Mathlib should do; lemma names may need small
-adjustments on older versions). With a Lake project whose `lakefile.toml` contains
-
-```toml
-[[require]]
-name = "mathlib"
-scope = "leanprover-community"
-
-[[lean_lib]]
-name = "Problems"
-roots = ["PlanePrinciple"]
-```
-
-and the file at the root of the project:
+This folder is a Lake project: `lean-toolchain` (Lean 4 `v4.37.0-rc1`), `lakefile.toml` and
+`lake-manifest.json` pin Mathlib to the revision used for the check
+(`2dc7c52a612156bc7b283c0c429483a9529a5d29`). With `elan` installed, from this folder:
 
 ```
 lake exe cache get
-lake build PlanePrinciple
+lake build
 ```
+
+The first command downloads the prebuilt Mathlib (several GB); the second compiles the file in a
+few seconds. The configuration was written after the check, which was run from a Lake project
+with the same Mathlib revision; other recent Mathlib revisions should work, with at most small
+changes of lemma names.
 
 To check the axioms, put the following in a file `Ax.lean` and run `lake env lean Ax.lean`:
 
