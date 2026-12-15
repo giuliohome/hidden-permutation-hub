@@ -1,4 +1,7 @@
-"""Run every check script and report which ones pass. Usage: python scripts/run_all.py"""
+"""Run every check script and report which ones pass.
+
+Usage: python run_all.py from the folder that contains the scripts (scripts/ in the repository,
+anc/ in the Hexagon source package)."""
 import pathlib
 import subprocess
 import sys

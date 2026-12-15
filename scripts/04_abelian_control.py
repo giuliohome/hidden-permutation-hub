@@ -12,6 +12,9 @@ The symmetric group acting on words has d_i = q^(n - o(n)) and m_i polynomial: e
 
 Brute force for the cyclic group C_n acting on words by cyclic shifts: the control flattening has
 rank at most n (the number of characters), the other two have rank q^n.
+
+Only these three flattening ranks are computed. They do not depend on whether the field contains
+the roots of unity needed to split the group algebra, so a large prime field is used.
 """
 import itertools
 

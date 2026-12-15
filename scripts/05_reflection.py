@@ -11,6 +11,9 @@ manuscript states for the same example when the controller is extended along the
 import math
 import random
 
+if not __debug__:
+    raise SystemExit("These checks rely on assert statements; run Python without -O.")
+
 random.seed(4)
 for _ in range(2000):
     k = (random.uniform(-3, 3), random.uniform(0.05, 3))
@@ -36,3 +39,16 @@ assert abs(triangle - math.dist(O, V) - 1.0) < 1e-12
 assert abs(math.dist(V, (-1.0, 0.0)) - 1.0) < 1e-12        # which is the distance from V to the axis
 print("worked example, data at O and V, permuted copy added at V: sqrt(2) with a one-point controller at O; "
       "1, the distance from V to the axis, with the controller extended along the axis: PASS")
+
+# The open example of the paper: controller on [0,1] x {0}, K = (-1,1), V = (1,4).
+K, V, V_mirror = (-1.0, 1.0), (1.0, 4.0), (1.0, -4.0)
+through = min(math.dist(K, (i / 10000, 0.0)) + math.dist((i / 10000, 0.0), V) for i in range(10001))
+assert abs(through - (math.sqrt(2) + math.sqrt(17))) < 1e-9          # attained at (0,0)
+nearest_sum = math.sqrt(2) + 4.0                                     # dist(K,H) + dist(V,H)
+reflected = math.dist(K, V_mirror)
+assert abs(reflected - math.sqrt(29)) < 1e-12
+crossing = K[0] + (V_mirror[0] - K[0]) * (K[1] / (K[1] - V_mirror[1]))
+assert abs(crossing + 0.6) < 1e-12 and not (0.0 <= crossing <= 1.0)
+assert max(nearest_sum, reflected) < through
+print(f"open example: lower bounds {nearest_sum:.3f} and {reflected:.3f}, upper bound {through:.3f}; "
+      "the reflected segment misses the controller: PASS")

@@ -12,7 +12,9 @@ Part 2. Bookkeeping. On random trees the weighted count of those ranks equals
         + (length spanned by the data on one copy of the tree and the output on a second copy,
            the two copies being glued along the hull of the controller) * n log q.
         For one data site and one output site this is the shortest path through the hull.
-Part 3. Entropies of the normalized tensor across the two non-flat kinds of cut, against log rank.
+Part 3. Entropies across the two non-flat kinds of cut: case (iv) by enumeration in small cases;
+        for larger n the formulas are evaluated and each is compared with log rank and with the
+        bound (q^2 - 1) log(n + 1) of the lemma.
 Part 4. The same three distances in a tripod and in the plane.
 """
 import itertools
@@ -22,7 +24,7 @@ import random
 from common import gl_dim, partitions, rank_mod_p, specht_dim
 
 P_BIG = 2_147_483_629
-LABELS = ["Y", "p", "b", "Yp", "Yb", "pb", "Ypb"]
+LABELS = ["", "Y", "p", "b", "Yp", "Yb", "pb", "Ypb"]      # a site may hold no label
 
 
 def act(pi, word):
@@ -64,6 +66,7 @@ def random_roles(k):
 random.seed(11)
 print("Part 1. Flattening ranks for random assignments of the labels, all cuts")
 checked = 0
+seen_kinds = set()
 for q, n in [(2, 3), (3, 3), (2, 4)]:
     words = list(itertools.product(range(q), repeat=n))
     perms = list(itertools.permutations(range(n)))
@@ -97,9 +100,11 @@ for q, n in [(2, 3), (3, 3), (2, 4)]:
                     rows.setdefault(tuple(t[i] for i in left), {})[c] = 1
                 kind = units(roles, list(left), right)[2]
                 assert rank_mod_p(list(rows.values()), P_BIG) == exact[kind], (q, n, roles, left)
+                seen_kinds.add(kind)
                 checked += 1
     print(f"  q={q} n={n}: PASS  (pairs of equal type = {exact['pairs']}, sum of d^2 = {exact['hub']})")
-print(f"  {checked} cuts checked")
+assert seen_kinds == {"one", "q^n", "fact", "fact*q^n", "pairs", "hub"}, seen_kinds
+print(f"  {checked} cuts checked; every case of the lemma occurs")
 
 print()
 print("Part 2. Random trees: weighted rank count = hull of the controller + glued span")
@@ -234,6 +239,20 @@ def type_counts(n, q):
         yield count
 
 
+# Case (iv) by enumeration: the reduced state is diagonal on the pairs (Y, pi Y).
+for q, n in [(2, 3), (2, 4), (2, 5), (3, 3), (3, 4)]:
+    weight = {}
+    for Y in itertools.product(range(q), repeat=n):
+        for pi in itertools.permutations(range(n)):
+            key = (Y, act(pi, Y))
+            weight[key] = weight.get(key, 0) + 1
+    total = sum(weight.values())
+    enumerated = -sum(w / total * math.log(w / total) for w in weight.values())
+    counts = list(type_counts(n, q))
+    formula = n * math.log(q) + sum(c * math.log(c) for c in counts) / q ** n
+    assert abs(enumerated - formula) < 1e-9, (q, n)
+print("  case (iv): entropy by enumeration agrees with the formula for five small cases")
+
 for q, ns in [(2, (32, 128, 512)), (3, (27, 81))]:
     for n in ns:
         full = 2 * n * math.log(q)
@@ -249,7 +268,8 @@ for q, ns in [(2, (32, 128, 512)), (3, (27, 81))]:
             ent_hub += p * (2 * math.log(d) - math.log(p))
         assert ent_pairs <= log_pairs + 1e-9 <= full + 1e-9
         assert ent_hub <= log_hub + 1e-9 <= full + 1e-9
-        assert full - min(ent_pairs, ent_hub) <= (q * q) * math.log(n + 1)
+        bound = (q * q - 1) * math.log(n + 1)
+        assert full - ent_pairs <= bound and full - ent_hub <= bound
         print(f"  q={q} n={n:<4} pairs: entropy {ent_pairs / full:.4f}, log rank {log_pairs / full:.4f}"
               f"   hub: entropy {ent_hub / full:.4f}, log rank {log_hub / full:.4f}")
 

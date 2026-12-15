@@ -4,6 +4,9 @@ matrices with an edge (A, B) when A B^T = v w^T is regular of positive degree, s
 theorem there is a bijection sigma with A sigma(A)^T = v w^T."""
 import itertools
 
+if not __debug__:
+    raise SystemExit("These checks rely on assert statements; run Python without -O.")
+
 d, L = 2, 4
 rows = list(itertools.product((0, 1), repeat=L))
 mats = [(r1, r2) for r1 in rows for r2 in rows if any(r1) and any(r2) and r1 != r2]

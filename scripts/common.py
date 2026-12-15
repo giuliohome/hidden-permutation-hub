@@ -1,6 +1,9 @@
 """Shared helpers (pure Python 3, exact arithmetic, no dependencies)."""
 import math
 
+if not __debug__:
+    raise SystemExit("These checks rely on assert statements; run Python without -O.")
+
 
 def partitions(n, max_rows, max_part=None):
     """Partitions of n with at most max_rows rows, as weakly decreasing tuples."""

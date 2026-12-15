@@ -1,11 +1,12 @@
 # A hidden permutation is an entanglement hub
 
 **A theorem about tensors, valid over every field and for every spectral point, that isolates the
-mechanism behind the "reflection" step of OpenAI's proof of the extended Riemann hypothesis and
+mechanism behind the "reflection" step of the proof of the extended Riemann hypothesis presented by
+OpenAI, and
 identifies it with a familiar phenomenon of quantum information.**
 
 In December 2026 OpenAI released a manuscript, with a Lean formalization, of a proof of the Riemann
-hypothesis for all Dedekind zeta functions. Its lower bound has one engine: revealing a *permuted*
+hypothesis for all Dedekind zeta functions. A key step of its lower bound: revealing a *permuted*
 copy of a word costs as much as if the copy sat at a mirror image, across the line where the
 permutation is known.
 
@@ -17,8 +18,8 @@ the site that holds the permutation, and what the two ends still share directly 
 counts of the word.
 
 The manuscript copies the permutation over a whole region, and there the same law holds in a sharper
-form: **the wire must touch the hull of the controller**. We prove this law for all the classical
-prices, which live on trees. The manuscript proves it for its Euclidean price, which lives in the
+form: **the wire must touch the hull of the controller**. We prove this law for the classical
+prices, meaning the upper quantum functionals of non-crossing families of cuts, which live on trees. The manuscript proves it for its Euclidean price, which lives in the
 plane, and its reflection formula is that case.
 
 Every number below is reproduced by a script in `scripts/`. A write-up with complete proofs is in
@@ -58,7 +59,7 @@ $`q`$ rows. The two sides differ by $`O(\log n)`$. For single sites,
 \log F(T_n)=\big(d(S,K)+d(S,V)\big)\,n\log q-O(\log n).
 ```
 
-**Theorem 2 (exact formula in characteristic zero).** For single sites, in characteristic zero or
+**Proposition (exact formula in characteristic zero).** For single sites, in characteristic zero or
 larger than $`n`$,
 
 ```math
@@ -68,7 +69,7 @@ F(T_n)=\sum_{\lambda\vdash n,\ \le q\ \mathrm{rows}} d_\lambda^{\,d(S,K)+d(S,V)}
 where $`d_\lambda`$ is the number of standard tableaux of shape $`\lambda`$ and $`m_\lambda`$ the number
 of semistandard ones with entries in $`[q]`$.
 
-**Theorem 3 (classical prices, any controller).** Over the complex numbers, let $`F`$ be a quantum
+**Theorem 2 (tree prices, any controller).** Over the complex numbers, let $`F`$ be a quantum
 functional of Christandl, Vrana and Zuiddam, with weights on a non-crossing family of cuts of the
 sites. Such an $`F`$ is realized by a tree: the sites are vertices, the cuts are the edges and the
 weights their lengths, and the width of a set of sites is the length of the subtree it spans. Let
@@ -87,11 +88,11 @@ subtree spanned by $`C`$. For one data site $`K`$ and one output site $`V`$,
 W_{\bowtie}=\min_{h\,\in\,\mathrm{hull}(C)}\big(d(K,h)+d(h,V)\big).
 ```
 
-**The law.** Theorems 1 and 3 are two cases of one statement. *The price of a hidden permutation is
+**The law.** Theorems 1 and 2 are two cases of one principle, proved here only in these cases. *The price of a hidden permutation is
 the length of the shortest path from the data to the output that touches the hull of its controller,
 measured in the space that realizes the price.* With shared words it is the width of the data and the
 output in two copies of that space glued along the hull. Theorem 1 is the case of a one-point
-controller in any space. Theorem 3 is the case of a tree with any controller. The reflection formula
+controller in any space. Theorem 2 is the case of a tree with any controller. The reflection formula
 of OpenAI's manuscript is the case of the Euclidean plane.
 
 In words: the price of the permuted copy is the length of the **detour through the control**. A direct
@@ -136,7 +137,7 @@ independent over every field.
 Both restrictions have integer coefficients. No semisimplicity is used, which is why the
 characteristic does not matter.
 
-**Theorem 2.** For single sites, $`T_n`$ is the structure tensor of the action of the group algebra of
+**The exact formula.** For single sites, $`T_n`$ is the structure tensor of the action of the group algebra of
 $`S_n`$ on $`(k^q)^{\otimes n}`$. By Wedderburn's theorem and Schur–Weyl duality it is, up to invertible
 maps on each leg and a zero part,
 
@@ -154,7 +155,7 @@ F(T_n)=\sum_\lambda d_\lambda^{\,d(S,K)+d(S,V)}\ m_\lambda^{\,d(K,V)} .
 
 The same proof works in characteristic larger than $`n`$.
 
-**Theorem 3.** Two facts about $`F`$ reduce the statement to one cut at a time. First, $`F`$ is at most
+**Theorem 2.** Two facts about $`F`$ reduce the statement to one cut at a time. First, $`F`$ is at most
 the product over the cuts of the flattening ranks raised to the weights; Vrana and Zuiddam prove that
 $`F`$ is the largest spectral point below this product. Second, $`\log F`$ is at least the weighted sum
 of the entropies of the normalized tensor across the cuts; this follows from the definition of $`F`$
@@ -176,7 +177,7 @@ is the count of the edges spanned by the data on one copy of the tree and the ou
 when the two copies are glued along the hull.
 
 **Positive characteristic and simple modules.** In characteristic $`p\le n`$ the group algebra is not
-semisimple and the decomposition of Theorem 2 is not available; Theorem 1 does not need it. A second
+semisimple and the exact decomposition is not available; Theorem 1 does not need it. A second
 route gives the same leading term and shows what the simple modules do.
 
 - Let $`D`$ be a simple constituent of dimension $`m`$ of the $`S_n`$-module $`(k^q)^{\otimes n}`$. It is
@@ -275,7 +276,7 @@ and the reflection formula for diagonals is deduced from that lemma by geometry.
 | Price | Space that realizes it | Controller | Proved by |
 | --- | --- | --- | --- |
 | Any spectral point over any field | any | one point | Theorem 1 |
-| Quantum functionals over the complex numbers | a tree | any set of sites | Theorem 3 |
+| Upper quantum functionals of non-crossing families of cuts, over the complex numbers | a tree | any set of sites | Theorem 2 |
 | The Euclidean price of the manuscript over $`\mathbb{F}_q`$ | the plane | on and below a line, with data and output above its part on the line | the manuscript: "Wire witness" and the corollary on reflected diagonals |
 
 In each row the price of the permuted copy is the shortest path from the data to the output through
@@ -314,15 +315,16 @@ the centre, at distance $`\sqrt{T^2+1}-T`$ from $`a`$.
 | 10 | 0.05 | 0.10 | 1 | 2 |
 
 Values are per lane, in units of $`\log q`$, after the price $`W(C)\log n!`$ of the controller. The
-classical values are Theorem 3; the Euclidean ones are the manuscript's. So a classical price and the
+classical values are Theorem 2; the Euclidean ones are the manuscript's, over $`\mathbb{F}_q`$. So a classical price and the
 Euclidean price that agree on every wire and every shared label among these three sites give the
 hidden permutation different values, and the law says which: twice the distance from the ends to the
 hull.
 
 Zhou observed that a Euclidean spectral point and a quantum functional with the same set weights can
 differ on general tensors. The hidden permutation is an explicit family where they do, with a formula
-on both sides. It is also a class of tensors with an exact formula at every classical spectral point,
-in the sense of the question he raises about structural classes.
+on both sides. It is also a class of tensors whose value per lane is determined, up to $`O((\log n)/n)`$,
+at every classical spectral point, which bears on the question he raises about structural classes with
+exact formulas.
 
 **How the three cases are proved.** For a one-point controller, by two explicit restrictions. On
 trees, by flattening ranks and entropies, one cut at a time. In the plane, by the manuscript's
@@ -339,10 +341,16 @@ both lie beyond the same end of the controller. Details are in the paper. This e
 our reading of the manuscript and has not been checked by anyone else.
 
 **Conjecture.** The law holds for every spectral point in its complete space of nonpositive curvature;
-the manuscripts realize every spectral point in such a space. In the plane the open case is the one
-where the shortest path through the hull passes through the nearest point of neither end and the
-reflected segment misses the controller: for example the data above the controller and the output
-beyond its end.
+the manuscripts realize every spectral point in such a space.
+
+**What is known in the plane, and what is open.** Given the manuscript, the price of a wire from $`K`$ to
+$`V`$ equals the shortest path through the hull $`H`$ of the controller in three cases: one end lies in
+$`H`$; the two ends have the same nearest point of $`H`$; the two ends lie above the same straight part
+of the controller, which is the manuscript's case. All other configurations are open. Example: controller
+on $`[0,1]\times\{0\}`$, $`K=(-1,1)`$, $`V=(1,4)`$. The shortest path through the hull has length
+$`\sqrt2+\sqrt{17}\approx5.537`$, the two lower bounds are $`4+\sqrt2\approx5.414`$ and
+$`\sqrt{29}\approx5.385`$, and the value in between is not known. An earlier version of this page
+described the open case too narrowly; this was pointed out in a review of the paper.
 
 **Roadmap.** Prove or test the conjecture beyond trees and the plane. Give the same treatment to the
 other controlled operation of the manuscript's lower bound, multiplication by a bit. Formalize
@@ -350,7 +358,7 @@ Theorem 1, whose proof is elementary, in Lean.
 
 ## Why the control is a hub: non-commutativity
 
-The exact formula of Theorem 2 uses nothing special about permutations.
+The exact formula in characteristic zero uses nothing special about permutations.
 
 **Proposition.** Let a finite group $`G`$ act linearly on $`M`$ over a field where the group algebra is
 split semisimple, and let $`T=\sum_{g,x}e_x\otimes e_g\otimes e_{gx}`$. Then $`T`$ is a direct sum of
@@ -372,13 +380,13 @@ irreducible representations involved.
 | Statement | Status | Check |
 | --- | --- | --- |
 | Theorem 1 | proved above | `06_general_case.py`: the lemma in characteristic 0, 2 and 3 for eight shapes up to $`n=6`$; the identity of its proof; the size of $`d_n`$ |
-| Theorem 2 | proved above | `01_hub_formula.py`: Schur–Weyl bookkeeping; flattening ranks for $`q=2`$, $`n\le5`$ and $`q=3`$, $`n\le4`$ |
+| Exact formula in characteristic zero | standard consequence of Wedderburn and Schur–Weyl | `01_hub_formula.py`: Schur–Weyl bookkeeping; flattening ranks for $`q=2`$, $`n\le5`$ and $`q=3`$, $`n\le4`$ |
 | Simple constituents in positive characteristic | Coulembier, Ostrik, Tubbenhauer (cited) | `02_every_characteristic.py`: the binary case in characteristic 2, simple modules computed directly for $`n\le13`$ |
-| Entanglement formulas | consequence of Theorem 2 | `03_entanglement.py`: exact second and third moments of the control, nine cases |
+| Entanglement formulas | consequence of the exact formula | `03_entanglement.py`: exact second and third moments of the control, nine cases |
 | Rates $`2\cos(\pi/2^{k+1})`$ | numerical observation | `02_every_characteristic.py`, $`k\le4`$ |
-| Proposition on group actions | same proof as Theorem 2 | `04_abelian_control.py`: cyclic shifts |
+| Proposition on group actions | same proof as the exact formula | `04_abelian_control.py`: cyclic shifts |
 | Reflection principle and worked values | elementary | `05_reflection.py` |
-| Theorem 3 | proved above from the definition of the quantum functionals and a theorem of Vrana and Zuiddam | `07_classical_prices.py`: flattening ranks for random assignments of the labels, 578 cuts; the tree bookkeeping on 3000 random trees; entropies against log ranks |
+| Theorem 2 | proved above from the definition of the quantum functionals and a theorem of Vrana and Zuiddam | `07_classical_prices.py`: flattening ranks for random assignments of the labels, 582 cuts covering every case; the tree bookkeeping on 3000 random trees; one entropy by enumeration in small cases, both formulas against the bound |
 | Tripod and plane table | elementary | `07_classical_prices.py` |
 | Wires inside the tensor certify at most the tripod value | flattening ranks are monotone and multiplicative; Crofton's formula | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$ |
 | The law in the Euclidean plane, data and output above the controller | OpenAI's manuscript (cited) | — |
@@ -386,8 +394,9 @@ irreducible representations involved.
 | The law for every spectral point | conjecture | — |
 | Edge support functionals are spectral points over every field | Alman, Li, Pratt | cited |
 
-We did not find Theorems 1, 2 and 3, the law in this form or the entanglement reading in the
-literature; the ingredients are standard. That a Euclidean spectral point and a quantum functional
+We searched in good faith, not exhaustively, and did not find Theorems 1 and 2, the law in this form or
+the entanglement reading in the literature; the ingredients are standard, and the exact formula in
+characteristic zero is a direct consequence of classical facts. That a Euclidean spectral point and a quantum functional
 with equal set weights can differ on general tensors is an observation of Zhou. That the known
 explicit spectral points give exactly tree metrics on wires is proved in the Hexagon preprint cited
 below.
@@ -427,4 +436,6 @@ python scripts/run_all.py
 ## Authorship and license
 
 By the repository owner, written with the assistance of Claude (an AI model by Anthropic).
-Code under the MIT license; text under CC BY 4.0. Corrections are welcome: please open an issue.
+Code under the MIT license ([LICENSE](LICENSE)); text under CC BY 4.0 ([LICENSE-TEXT.md](LICENSE-TEXT.md)).
+A draft of the paper was reviewed with a second model, Kimi K3.1 Pro, whose remarks led to corrections.
+Corrections are welcome: please open an issue.

@@ -59,4 +59,6 @@ for q, n in ((2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3), (3, 4)):
     assert flattening_ranks(q, n, q) == expected
     print(f"   q={q} n={n}: {expected} over a large prime field and over F_{q}")
 print("   ranks = (sum d^2, q^n, q^n) in both characteristics: PASS")
-print("   at the gauge points  log F(T_n) = (d(S,K) + d(S,V)) n log q  with distances (1,1), (1,0), (0,1)")
+print("   at the three gauge points the distances (d(S,K), d(S,V)) are (1,1), (1,0), (0,1); the log of the rank is")
+print("   (d(S,K) + d(S,V)) n log q up to O(log n): exactly so on the data and output legs, and on the control leg")
+print("   log(sum d^2) = 2 n log q - O(log n), for example log2(5) against 6 for q=2, n=3")

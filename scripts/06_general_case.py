@@ -7,7 +7,8 @@ Part 1. The independence lemma behind Theorem 1. For a shape lam with standard t
             Phi_{U,U'}(w_ij) = c_{U,i} * c_{U',j},   C = (c_{U,i}) with determinant +-1,
         where c_{U,i} is the coefficient of the tabloid of T_i in the polytabloid of U, and
             Phi_{U,U'}(f) = sum over sigma in the column group of U of sign(sigma) f(pi_{UU'} sigma^-1).
-        The ranks are also computed directly in characteristic 0, 2 and 3.
+        The ranks are also computed directly modulo a large prime (full rank there certifies
+        full rank over the rationals) and modulo 2 and 3.
 Part 2. Size of the largest Specht module with at most q rows: q^n up to a polynomial factor.
 Part 3. Flattening ranks of the smallest example with an extended controller.
 Part 4. What wires inside the tensor can certify (the integral over lines of the log flattening
@@ -155,7 +156,7 @@ for shape in [(2, 1), (2, 2), (3, 2), (3, 3), (4, 2), (2, 2, 1), (2, 2, 2), (3, 
                         if act(g, words[i]) == words[j]:
                             phi += sign(sigma)
                     assert phi == C[u][i] * C[v][j], (shape, u, v, i, j)
-    print(f"  shape {shape}: d = {d}, rank {d * d} of {d * d} in characteristic 0, 2 and 3; "
+    print(f"  shape {shape}: d = {d}, rank {d * d} of {d * d} modulo a large prime (hence over Q), 2 and 3; "
           "identity Phi = C x C with det C = +-1: PASS")
 
 print()
