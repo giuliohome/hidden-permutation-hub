@@ -51,10 +51,19 @@ copies of the tree that realizes the functional, glued along the hull of
 the controller. In both situations the wire from the data to the output
 must touch the hull of the controller. In the Euclidean plane the
 corresponding statement is the reflection formula in OpenAI's manuscript on
-the extended Riemann hypothesis. Taking the lemmas of that manuscript as
-given, we extend its formula for wires to all pairs of points that have a
-common nearest point on the hull, and we describe the configurations that
-remain open.
+the extended Riemann hypothesis, which treats a controller on and below a
+line and data and output above the part of the controller on that line.
+We take the results of the reflection section of that manuscript as given,
+in the generality in which its proofs establish them, that is for every
+price with the defining properties used there. We then prove the statement
+for every finite controller and every pair of points of the plane: the
+price per lane of the hidden permutation, after the price of the controller
+is subtracted, tends to the length of the shortest path from the data to
+the output through the convex hull of the controller. The proof compares the
+controller with a larger one, placed along the tangent at the optimal point
+of the hull to the ellipse with foci at the data and at the output. The
+same comparison removes the horizontal extent of the controller from the
+hypotheses of the mirror bound of that manuscript.
 \end{abstract}
 
 \maketitle
@@ -139,7 +148,7 @@ and one output site $V$,
 For one data site and one output site, Theorems \ref{thm:one} and
 \ref{thm:tree} are instances of one principle. It concerns the price per
 lane, in units of $\log q$, after the price $W(C)\log n!$ of the controller
-is subtracted, and it holds up to $O((\log n)/n)$.
+is subtracted, and in these two theorems it holds up to $O((\log n)/n)$.
 
 \begin{quote}
 \emph{The price of a hidden permutation is the length of the shortest path
@@ -147,8 +156,10 @@ from the data to the output that touches the hull of its controller,
 measured in the space that realizes the price.}
 \end{quote}
 
-We prove this principle only in the cases stated. In general it is a
-conjecture (Section~\ref{sec:open}).
+We prove this principle in these two cases and, given \cite{OAR}, in the
+Euclidean plane, where we obtain the limit of the price per lane without a
+rate (Theorem~\ref{thm:plane} below). In general it is a conjecture
+(Section~\ref{sec:open}).
 
 In OpenAI's manuscript the space is the Euclidean plane, the controller
 lies on and below a line, and the data and the output lie above the part of
@@ -163,26 +174,62 @@ equal set weights take different values. That Euclidean spectral points and
 quantum functionals with equal set weights can differ on general tensors
 was observed by Zhou \cite{Zhou}.
 
-Finally we take the lemmas of \cite{OAR} as given and extend its formula
-for wires.
+Finally we prove the principle in the plane for every finite controller of
+positive diameter and every pair of points. We take as given the statements
+of the reflection section of \cite{OAR} and its lemma ``Reveal'', for
+every price with the defining properties that \cite{OAR} uses, a
+\emph{geometric tensor functional} over $\F_q$; Section~\ref{sec:euclid}
+lists these properties and the statements, and explains why this is the
+generality of the proofs of \cite{OAR}. The price $J$ of \cite{OAR} is of
+this kind.
 
-\begin{proposition}[two-ended wire witness; conditional on \cite{OAR}]\label{prop:two}
-In the setting of the reflection section of \cite{OAR}, let $H$ be the
-convex hull of the controller $S$ and let $K$, $V$ be points of the plane
-outside $H$. Let $E$ be a wire of dimension $D$ from $K$ on the first page
-to $V$ on the second page, and let $t(E)$ be its normalized price per lane,
-that is the limit of $(J(\mathcal T_n(E))-W(S)\log n!)/n$ for the twist
-$\mathcal T_n(E)$ (Section~\ref{sec:euclid}). Then
+\begin{theorem}[the principle in the plane; conditional on \cite{OAR}]\label{thm:plane}
+Let $J$ be a geometric tensor functional over $\F_q$ and assume the
+statements \emph{(O1)}--\emph{(O5)} of Section~\ref{sec:euclid} for every
+such functional. Let the controller
+$S$ be any finite set of points of the plane of positive diameter, with
+convex hull $H$, and let $K$, $V$ be any two points of the plane. Let $E$
+be a wire of dimension $D$ from $K$ on the first page to $V$ on the second
+page, and let $t(E)$ be its normalized price per lane, that is the limit of
+$(J(\mathcal T_n(E))-W(S)\log n!)/n$ for the twist $\mathcal T_n(E)$
+(Section~\ref{sec:euclid}). Then
 \[
- t(E)\ \ge\ \bigl(\dist(K,H)+\dist(V,H)\bigr)\log D .
+ t(E)\ =\ \min_{h\in H}\bigl(|K-h|+|h-V|\bigr)\,\log D .
 \]
-If $K$ and $V$ have the same nearest point $h$ of $H$, then
-$t(E)=\bigl(|K-h|+|h-V|\bigr)\log D$.
-\end{proposition}
+\end{theorem}
 
-The configurations covered neither by this proposition nor by \cite{OAR}
-remain open. Section~\ref{sec:open} lists the known cases and gives an
-example.
+For the tensor $T_n$ of Definition~\ref{def:tensor} with alphabet $[D]$,
+the word at $K$, the permutation on $S$ and the permuted word at $V$, this
+says that $J(T_n)=W(S)\log n!+\delta(K,V)\,n\log D+o(n)$, where
+$\delta(K,V)$ is the minimum in the theorem. For a controller that is a
+single point the same formula, with $O(\log n)$ in the place of $o(n)$,
+is Theorem~\ref{thm:one} and needs nothing from \cite{OAR}. In \cite{OAR}
+the formula is proved when $S$ lies on and
+below a line and $K$, $V$ lie above the part of $S$ on the line. The proof
+of Theorem~\ref{thm:plane} is short. Copying the permutation to further
+points cannot increase the normalized price, so the price for $S$ is at
+least the price for any larger controller. We enlarge $S$ along the line
+that is tangent, at the optimal point $h$ of $H$, to the ellipse through
+$h$ with foci $K$ and $V$. The hull $H$ lies on one side of this line, and
+by the reflection property of the ellipse the mirror image of $V$ in the
+line is at distance $|K-h|+|h-V|$ from $K$. The formula of \cite{OAR} for
+the larger controller then gives the lower bound.
+
+The same comparison gives three further statements: among all families of
+matrices selected by a label copied on the controller, the hidden
+permutations of the lanes of a wire have asymptotically the largest
+normalized price (Corollary~\ref{cor:matrices}); the reflection formula of
+\cite{OAR} for shared labels holds without the strip, whenever the
+reflected hull meets the line inside $H$ (Proposition~\ref{prop:diag}); and
+the lower bound of the mirror bound of \cite{OAR} holds for every
+controller in the closed lower half-plane, whatever its horizontal extent
+(Remark~\ref{rem:mirror}). For shared labels in general position the value
+is not determined; Example~\ref{ex:label} gives the two bounds we have.
+
+Section~\ref{sec:euclid} also contains a direct construction for the case
+in which $K$ and $V$ have the same nearest point of $H$
+(Proposition~\ref{prop:two}). It does not use the unfolding of the two
+pages of \cite{OAR}.
 
 \subsection*{Related work}
 The asymptotic spectrum was introduced by Strassen \cite{Str}. Edge support
@@ -212,11 +259,15 @@ scripts; Section~\ref{sec:checks} says exactly what they check. The
 mathematics and the text were produced in a dialogue with Claude
 (Anthropic). A draft was then reviewed with a second model, Kimi K3.1 Pro
 (Moonshot AI), whose remarks led to corrections, in particular to the
-description of the open configurations in Section~\ref{sec:open}. The
-author directed the work and takes responsibility for it. No human expert
-has checked it.
-Proposition~\ref{prop:two} depends on our reading of \cite{OAR} and should
-be regarded as conditional in that sense as well.
+description of the configurations that were open at that stage.
+Theorem~\ref{thm:plane} was found afterwards, in the same dialogue with
+Claude, and has not been reviewed by the second model. A separate instance
+of Claude, given the text and \cite{OAR}, refereed the section that
+contains it; its remarks led to corrections, in particular to the statement
+of what is assumed from \cite{OAR}. The author directed
+the work and takes responsibility for it. No human expert has checked it.
+The results of Section~\ref{sec:euclid} depend on our reading of \cite{OAR}
+and should be regarded as conditional in that sense as well.
 
 \section{Setting}
 
@@ -595,21 +646,44 @@ hull.
 
 \subsection{The setting of the manuscript}
 We recall what we use from the section ``Reflection by a controlled
-permutation'' of \cite{OAR}, December 11 edition, and from \cite{OAE}. Over
-$\F_q$ there is a price $J$ on tensors whose indices are placed at points of
-the plane. On each finite set of at least two points it is a positive
-multiple of the logarithm of a spectral point; it depends only on the
-distances and is homogeneous of degree one in them, as in
-\cite[Theorem 1.1]{OAE}; a label of dimension
-$D$ copied on a finite set $X$ has price $W(X)\log D$, where $W(X)$ is half
-the perimeter of the convex hull of $X$; and a label copied on $X$ can be
-copied to any point of the hull of $X$ at no cost.
+permutation'' of \cite{OAR}, December 11 edition. For a finite nonempty set
+$X$ of points of the plane let $W(X)$ be half the perimeter of the convex
+hull of $X$, a segment having perimeter twice its length. A \emph{geometric
+tensor functional} over $\F_q$, in the sense of \cite{OAR}, is a real
+function $J$ on nonzero tensors over $\F_q$ whose indices are placed at
+points of the plane, with the following properties: it is additive on
+tensor products; local linear maps cannot increase it; it is homogeneous of
+degree one under dilations of the placement; moving an index of dimension
+$r$ by a distance $\varepsilon$ changes it by at most $\varepsilon\log r$;
+it is jointly convex in the positions of the indices; and a direct sum on a
+set $X$ combines the values $c_j$ of its summands into
+$W(X)\log\sum_j\exp(c_j/W(X))$, or into their maximum if $W(X)=0$. For
+such a $J$, on each finite set of at
+least two points it is a positive multiple of the logarithm of a spectral
+point, a label of dimension $D$ copied on $X$ has price $W(X)\log D$, and a
+label copied on $X$ can be copied to any point of the hull of $X$ at no
+cost. The price $J$ of \cite{OAR} is a geometric tensor functional over
+$\F_q$, obtained from an existence statement; it is not given by a formula.
+
+Two remarks on how we use \cite{OAR}. First, as far as we can see, the
+section on reflection and the lemma ``Reveal'' of \cite{OAR} use only the
+properties just listed, so that their statements hold for every geometric
+tensor functional over $\F_q$; this is the form in which we take them as
+given. Second, these properties are preserved when the placement is
+composed with an isometry of the plane, because $W$ is; for a translation
+this uses that a geometric tensor functional is invariant under common
+translations of the placement, as shown in \cite{OAR}. Hence a statement
+that \cite{OAR} proves for the horizontal axis and the origin holds, for
+the same $J$, for every line and every point of it. We do not assume that
+$J$ itself takes equal values on congruent placements; prices with this
+additional property exist by \cite[Theorem~1.1]{OAE}.
 
 Let $S$ be a finite set of points of positive diameter, the controller, and
 let $H$ be its convex hull. Take two copies of the plane, the \emph{pages},
 identified along $S$. For a tensor $U$ on the pages, its \emph{twist}
 $\mathcal T_n(U)$ is obtained from $U^{\otimes n}$ by permuting the $n$
-copies by $\pi$ at the points of the second page and summing over $\pi$
+copies by $\pi$ at the points of the second page outside $S$ and summing
+over $\pi$
 with $\pi$ copied on $S$; put $t_n(U)=J(\mathcal T_n(U))-W(S)\log n!$ and
 $t(U)=\lim t_n(U)/n$. For a wire $E$ of dimension $D$ from a point $K$ of
 the first page to a point $V$ of the second, $\mathcal T_n(E)$ is the
@@ -621,29 +695,43 @@ $Y$ at $K$, $\pi$ on $S$ and $\pi Y$ at $V$. The manuscript proves:
  restriction and additive on products with a tensor supported on one
  page, where it agrees with $J$. If the full set of permutations is
  replaced by a list of length $l$, with the list index copied on $S$ and
- $W(S)\log l$ subtracted, the resulting value is at most $t_n(U)$.
+ $W(S)\log l$ subtracted, the resulting value is at most $t_n(U)$; this
+ last statement is established inside the proof of the lemma on the twist
+ in \cite{OAR}.
 \item[(O2)] \emph{(Controlled vectors.)} Suppose $S$ lies in the closed
  lower half-plane and contains the origin $O$, and let $a=(0,1)$. For
- vectors $v_1,\dots,v_m\in\F_q^d$ placed at $a$ put
+ $m\ge1$, $d\ge2$ and vectors $v_1,\dots,v_m\in\F_q^d$ placed at $a$ put
  $X=\sum_{c=1}^m e_c^{\otimes S}\otimes v_c$. Then the supremum of
  $(J(X)-W(S)\log m)/\log d$ over all such nonzero $X$ equals $1$.
 \item[(O3)] \emph{(Wire witness.)} In the situation of \emph{(O2)}, for the
  wire $E$ between the two copies of $a$, $t(E)=2\log D$.
 \item[(O4)] \emph{(Reflected diagonals.)} If moreover $O$ is interior to
  the interval $I$ spanned by the points of $S$ on the horizontal axis, and
- $A$, $B$ are finite subsets of $I\times[0,\infty)$, then a label of
+ $A$, $B$ are finite nonempty subsets of $I\times[0,\infty)$, then a label of
  dimension $D$ on $A$ on the first page and on $B$ on the second has
  $t=W(A\cup B')\log D$, where $B'$ is the mirror image of $B$.
+\item[(O5)] \emph{(Reveal.)} If a tensor carries a label of dimension $d$
+ copied on a finite nonempty set $X$ of points, copying the label also on
+ the points of a finite set $X'\supseteq X$ increases $J$ by at most
+ $(W(X')-W(X))\log d$, whatever the other indices of the tensor are.
 \end{enumerate}
+Statements \emph{(O1)}--\emph{(O4)} are in the section on reflection of
+\cite{OAR}; \emph{(O5)} is its Lemma ``Reveal''. By the second remark
+above, \emph{(O2)}--\emph{(O4)} hold with every line in the place of the
+horizontal axis and every point of it as origin. When several controllers
+occur we write $t^S$ and $t^S_n$ for the quantities defined with the
+controller $S$.
 
 \begin{remark}[rotation]\label{rem:rot}
-Since $J$ depends only on distances and is homogeneous, and since copies of
-$\pi$ extend to $H$ at no cost, \emph{(O2)} and \emph{(O3)} apply to every
-point $p\notin H$: let $h$ be the nearest point of $H$, add it to $S$, and
-choose coordinates with origin $h$, vertical axis along $p-h$ and unit of length $|p-h|$. Then $S$
-lies in the closed lower half-plane. Hence the supremum in \emph{(O2)} for
-vectors placed at $p$ is $\dist(p,H)$, and the wire between the two copies
-of $p$ has $t=2\dist(p,H)\log D$.
+Statements \emph{(O2)} and \emph{(O3)} apply to every point $p\notin H$.
+Let $h$ be the nearest point of $H$ and add it to $S$, which changes
+neither $W(S)$ nor $t$, since copies of $\pi$ extend to $H$ at no cost.
+Choose coordinates with origin $h$, vertical axis along $p-h$ and unit of
+length $|p-h|$; this is the composition of an isometry and a dilation, and
+$J$ is homogeneous under dilations. Then $S$ lies in the closed lower
+half-plane. Hence the supremum in \emph{(O2)} for vectors placed at $p$ is
+$\dist(p,H)$, and the wire between the two copies of $p$ has
+$t=2\dist(p,H)\log D$.
 \end{remark}
 
 \subsection{The same distances in two spaces}
@@ -654,7 +742,7 @@ the tree of the quantum functional with these wire distances. In the plane
 the hull of the controller is a segment at distance $1$ from $a$. In the
 tripod it is the path through the centre, at distance $\sqrt{T^2+1}-T$.
 
-\begin{table}[h]
+\begin{table}[ht]
 \begin{tabular}{c|cc|cc}
  & \multicolumn{2}{c|}{tripod (Theorem \ref{thm:tree})}
  & \multicolumn{2}{c}{plane (\cite{OAR})}\\
@@ -678,7 +766,24 @@ flattening rank across the line, because flattening ranks are monotone and
 multiplicative and the lines separating a set $X$ have measure $W(X)$. For
 the three sites above this integral is $W(C)\log n!$ plus the tripod value.
 
-\subsection{Proof of the two-ended wire witness}
+\subsection{A direct construction for a common nearest point}
+The following statement is contained in Theorem~\ref{thm:plane}. We give
+its direct proof because it uses only \emph{(O1)} and \emph{(O2)}, and not
+the unfolding of the two pages on which \emph{(O4)} rests, and because it
+exhibits the independent families of vectors inside the twisted wire.
+
+\begin{proposition}[two-ended wire witness; conditional on \cite{OAR}]\label{prop:two}
+Let $H$ be the convex hull of the controller $S$ and let $K$, $V$ be points
+of the plane outside $H$. Let $E$ be a wire of dimension $D$ from $K$ on
+the first page to $V$ on the second page. Then
+\[
+ t(E)\ \ge\ \bigl(\dist(K,H)+\dist(V,H)\bigr)\log D .
+\]
+If $K$ and $V$ have the same nearest point $h$ of $H$, then
+$t(E)=\bigl(|K-h|+|h-V|\bigr)\log D$.
+\end{proposition}
+
+\begin{proof}
 We follow the proof of \emph{(O3)} in \cite{OAR}, with two families of
 vectors instead of one. For $D=1$ there is nothing to prove, so let
 $D\ge2$. Write $r_K=\dist(K,H)$ and $r_V=\dist(V,H)$. We use the \emph{sum
@@ -801,58 +906,200 @@ twisted wire is then a restriction of the product of a label of dimension
 $n!$ on $S\cup\{h\}$ and two wires of dimension $D^n$, from $K$ to $h$ and
 from $h$ to $V$. Hence $t(E)\le(|K-h|+|h-V|)\log D$ for every $h\in H$. If
 $h$ is the nearest point of $H$ to both $K$ and $V$, the two bounds agree.
-\qed
+\end{proof}
 
-\subsection{The principle and its status}\label{sec:open}
+\subsection{The principle in the plane}\label{sec:plane}
 
-\begin{conjecture}
-For every spectral point, realized in its complete space of nonpositive
-curvature \cite{OAE,OAR}, and every controller, the price per lane of a
-hidden permutation between a data site $K$ and an output site $V$, after
-the price of the controller is subtracted, is asymptotically $\log q$ times
-the length of the shortest path from $K$ to $V$ through the set of points
-where a copy of the permutation is free.
-\end{conjecture}
+For points $K$, $V$ of the plane put
+\[
+ \delta(K,V)=\min_{h\in H}\bigl(|K-h|+|h-V|\bigr).
+\]
+It is the distance between $K$ on one plane and $V$ on another when the two
+planes are glued along $H$. The proof of Theorem~\ref{thm:plane} rests on
+the following comparison.
 
-The conjecture holds for a one-point controller at every spectral point
-over every field (Theorem~\ref{thm:one}), and for every controller at the
-upper quantum functionals of non-crossing families
-(Theorem~\ref{thm:tree}).
+\begin{lemma}[a larger controller]\label{lem:mono}
+Let $S\subseteq S'$ be finite sets of points of positive diameter, and let
+$U$ be a tensor on the two pages with no index at a point of
+$S'\setminus S$. Then $t^{S'}_n(U)\le t^S_n(U)$ for every $n$, and hence
+$t^{S'}(U)\le t^S(U)$.
+\end{lemma}
 
-In the plane, given \cite{OAR}, let $E$ be a wire from $K$ on the first
-page to $V$ on the second, and put
-$\delta(K,V)=\min_{h\in H}(|K-h|+|h-V|)$. Always
-$t(E)\le\delta(K,V)\log D$, by the upper bound in the proof of
-Proposition~\ref{prop:two}. Equality holds in three cases.
-\begin{enumerate}
-\item[(a)] $K\in H$ or $V\in H$. A point of $H$ holds a copy of $\pi$ at no
- cost and can apply it, so the twisted wire is equivalent to a label on
- $S$ and a wire from $K$ to $V$, and $t(E)=|K-V|\log D$.
-\item[(b)] $K$ and $V$ have the same nearest point of $H$
- (Proposition~\ref{prop:two}).
-\item[(c)] $S$ lies in a closed half-plane, its points on the boundary line
- span an interval $I$ of positive length, and $K$ and $V$ lie in the
- half-strip above $I$. Then $t(E)=|K-V'|\log D$ by \emph{(O4)}, where $V'$
- is the mirror image of $V$, and the segment from $K$ to $V'$ crosses $I$.
-\end{enumerate}
-All other configurations are open. In general
-$t(E)\ge(\dist(K,H)+\dist(V,H))\log D$ by Proposition~\ref{prop:two}. If
-moreover $S$ lies on a line and $K$, $V$ lie on the same side of it, then
-$t(E)\ge|K-V'|\log D$, by \emph{(O4)} applied to a longer controller on the
-same line, since copying the permutation to further points cannot increase
-$t$.
+\begin{proof}
+Since $U$ has no index at the points of $S'\setminus S$, the twist of $U$
+for the controller $S'$ is the twist for $S$ with the label $\pi$, of
+dimension $n!$, copied also at the points of $S'\setminus S$. By
+\emph{(O5)} this increases $J$ by at most $(W(S')-W(S))\log n!$, which is
+the amount by which the subtracted term increases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+The inequality $t(E)\le\delta(K,V)\log D$ was shown at the end of the proof
+of Proposition~\ref{prop:two}, for arbitrary $K$ and $V$. For the lower
+bound let $h\in H$ attain the minimum.
+
+\emph{First case: $h$ lies on the segment from $K$ to $V$.} This includes
+the cases $K\in H$ and $V\in H$. Then $\delta(K,V)=|K-V|$. The list
+consisting of the identity permutation alone turns the twist into $n$
+copies of the wire from $K$ to $V$ in the plane, of price $n|K-V|\log D$,
+so $t_n(E)\ge n|K-V|\log D$ by \emph{(O1)}.
+
+\emph{Second case: $h$ does not lie on that segment.} Then $h\ne K$,
+$h\ne V$, and the unit vectors
+\[
+ \xi=\frac{K-h}{|K-h|},\qquad\eta=\frac{V-h}{|V-h|}
+\]
+satisfy $\nu=\xi+\eta\ne0$. The function $g\mapsto|K-g|+|g-V|$ is convex
+and differentiable at $h$, with gradient $-\nu$. Since $h$ minimizes it on
+the convex set $H$,
+\[
+ \langle\nu,g-h\rangle\le0\qquad(g\in H).
+\]
+Let $\ell$ be the line through $h$ orthogonal to $\nu$. Then $H$ lies in the
+closed half-plane $\{x:\langle\nu,x-h\rangle\le0\}$, while
+$\langle\nu,K-h\rangle=|K-h|\,(1+\langle\xi,\eta\rangle)>0$ and likewise
+$\langle\nu,V-h\rangle>0$, so that $K$ and $V$ lie in the opposite open
+half-plane. Since $\xi$ and $\eta$ are unit vectors, $\xi-\eta$ is
+orthogonal to $\nu$. The reflection in $\ell$ fixes $h$, changes the sign of
+the component along $\nu$ and keeps the component along $\xi-\eta$, so it
+sends the direction $\eta=\frac12(\nu-(\xi-\eta))$ to
+$\frac12(-\nu-(\xi-\eta))=-\xi$. Hence the mirror image of $V$ in $\ell$ is
+$V'=h-|V-h|\,\xi$, the point $h$ lies on the segment from $K$ to $V'$, and
+\[
+ |K-V'|=|K-h|+|h-V|=\delta(K,V).
+\]
+This is the reflection property of the ellipse with foci $K$ and $V$
+through $h$, to which $\ell$ is tangent.
+
+Choose points $a$, $b$ of $\ell$ on the two sides of $h$, so far from $h$
+that the orthogonal projections of $K$ and $V$ on $\ell$ lie between them,
+and put $S'=S\cup\{h,a,b\}$. Take $\ell$ as horizontal axis and $h$ as
+origin, with $K$ and $V$ in the upper half-plane. Then $S'$ lies in the
+closed lower half-plane and contains the origin, the points of $S'$ on the
+axis span an interval $I\supseteq[a,b]$ with the origin in its interior,
+and $K$, $V$ lie in $I\times[0,\infty)$. By \emph{(O4)} for the controller
+$S'$, with $A=\{K\}$ and $B=\{V\}$,
+\[
+ t^{S'}(E)=W(\{K,V'\})\log D=|K-V'|\log D=\delta(K,V)\log D .
+\]
+The wire $E$ has no index at $h$, $a$ or $b$, so Lemma~\ref{lem:mono} gives
+$t^S(E)\ge t^{S'}(E)$.
+\end{proof}
 
 \begin{example}\label{ex:open}
 Let $S=\{(0,0),(1,0)\}$, so that $H=[0,1]\times\{0\}$, and let $K=(-1,1)$,
-$V=(1,4)$. The nearest points of $H$ are $(0,0)$ for $K$ and $(1,0)$ for
-$V$, and the segment from $K$ to $V'=(1,-4)$ meets the axis at $x=-3/5$,
-outside $H$. The shortest path through $H$ passes through $(0,0)$ and has
-length $\sqrt2+\sqrt{17}\approx5.537$. The lower bounds are
-$\dist(K,H)+\dist(V,H)=4+\sqrt2\approx5.414$ and
-$|K-V'|=\sqrt{29}\approx5.385$. So $t(E)/\log D$ lies between $5.414$ and
-$5.537$ and is not known. In this example the shortest path passes through
-the nearest point of one end only.
+$V=(1,4)$. The shortest path through $H$ passes through $h=(0,0)$ and has
+length $\sqrt2+\sqrt{17}\approx5.537$, so
+$t(E)=(\sqrt2+\sqrt{17})\log D$. Neither the nearest points of $H$ nor the
+line of the controller give this value: the nearest points are $(0,0)$ for
+$K$ and $(1,0)$ for $V$, with $\dist(K,H)+\dist(V,H)=4+\sqrt2\approx5.414$,
+and the mirror image $(1,-4)$ of $V$ in the horizontal axis is at distance
+$\sqrt{29}\approx5.385$ from $K$, the segment between them meeting the axis
+at $x=-3/5$, outside $H$. In the proof, $\xi=(-1,1)/\sqrt2$,
+$\eta=(1,4)/\sqrt{17}$ and $\nu\approx(-0.465,1.677)$. The second point of
+the controller lies strictly below $\ell$, because
+$\langle\nu,(1,0)\rangle<0$, and the mirror image of $V$ in $\ell$ is
+$V'=\sqrt{17/2}\,(1,-1)\approx(2.915,-2.915)$.
 \end{example}
+
+\begin{corollary}[hidden matrices; conditional on \cite{OAR}]\label{cor:matrices}
+For $m\ge1$, $d\ge2$ and $d\times d$ matrices $M_1,\dots,M_m$ over $\F_q$,
+regarded as tensors with the row index at $K$ and the column index at $V$,
+put $X=\sum_{c=1}^me_c^{\otimes S}\otimes M_c$. If $X\ne0$, then
+\[
+ J(X)-W(S)\log m\ \le\ \delta(K,V)\log d ,
+\]
+and the supremum of $(J(X)-W(S)\log m)/\log d$ over all such $X$ is
+$\delta(K,V)$. It is approached by the twisted wires $\mathcal T_n(E)$.
+\end{corollary}
+
+\begin{proof}
+Let $h\in H$. The tensor $X$ is a restriction of the product of a label of
+dimension $m$ on $S\cup\{h\}$ and two wires of dimension $d$, from $h$ to
+$K$ and from $h$ to $V$: apply at $h$ the linear map
+$e_c\otimes e_i\otimes e_j\mapsto(M_c)_{ij}\,e_c$ and then, if
+$h\notin S$, the map $e_c\mapsto1$. Since $W(S\cup\{h\})=W(S)$,
+this gives $J(X)\le W(S)\log m+(|K-h|+|h-V|)\log d$. Conversely, the twist
+$\mathcal T_n(E)$ of a wire of dimension $D\ge2$ is of this form, with
+$m=n!$, $d=D^n$ and the permutation matrices of the lanes as $M_c$, and for
+it $(J-W(S)\log m)/\log d=t_n(E)/(n\log D)$, which tends to $\delta(K,V)$
+by Theorem~\ref{thm:plane}.
+\end{proof}
+
+Statement \emph{(O2)}, in the form of Remark~\ref{rem:rot}, says that a
+label on $S$ selects vectors at a point
+$p$ with a normalized price of at most $\dist(p,H)$ per unit of $\log d$,
+and that this is sharp. Corollary~\ref{cor:matrices} is the corresponding
+statement for matrices between two points, with the shortest path through
+$H$ in the place of the distance to $H$. In particular no family of
+operations selected by a label on $S$ is asymptotically more expensive, per
+unit of $\log d$, than a hidden permutation of lanes.
+
+The comparison with a larger controller also extends \emph{(O4)}.
+
+\begin{proposition}[reflected labels without the strip; conditional on \cite{OAR}]\label{prop:diag}
+Let $\ell$ be a line such that $H$ lies in one of its closed half-planes,
+let $A$, $B$ be finite nonempty subsets of the other closed half-plane, and
+let $B'$ be the mirror image of $B$ in $\ell$. Let $U$ be a label of
+dimension $D$ on $A$ on the first page and on $B$ on the second. Then
+\[
+ t(U)\ \ge\ W(A\cup B')\log D .
+\]
+If the convex hull of $A\cup B'$ meets $\ell$ in a subset of $H$, then
+equality holds.
+\end{proposition}
+
+\begin{proof}
+Choose three distinct points $a$, $o$, $b$ of $\ell$ outside $A\cup B$,
+with $o$ between $a$ and $b$, such that the orthogonal projections of $A$
+and $B$ on $\ell$ lie between $a$ and $b$, and put $S'=S\cup\{a,o,b\}$. With $\ell$ as horizontal axis and $o$ as
+origin, \emph{(O4)} applies to the controller $S'$ and gives
+$t^{S'}(U)=W(A\cup B')\log D$. Lemma~\ref{lem:mono} gives
+$t^S(U)\ge t^{S'}(U)$.
+
+Now let $Q$ be the convex hull of $A\cup B'$. Since $A$ and $B'$ lie in
+opposite closed half-planes of $\ell$, the set $Q\cap\ell$ is a point or a
+segment; let $E_0$ consist of its endpoints and suppose $E_0\subset H$. The
+proof of the upper bound of \emph{(O4)} in \cite{OAR} uses the strip only
+to ensure that the points of $E_0$ belong to $H$, so that the permutation
+can be copied there at no cost. It applies without change: generate the
+label in $n$ lanes on $A\cup E_0$, copy $\pi$ to $E_0$, compute the permuted
+label there and reveal it on $B$, which by \emph{(O5)} increases $J$ by at
+most $(W(B\cup E_0)-W(E_0))\,n\log D$, and forget the auxiliary copies at
+$E_0$. Since $W(B\cup E_0)=W(B'\cup E_0)$,
+\[
+ t(U)\le\bigl(W(A\cup E_0)+W(B'\cup E_0)-W(E_0)\bigr)\log D
+ =W(A\cup B')\log D ,
+\]
+because $\ell$ cuts $Q$ into the convex hulls of $A\cup E_0$ and of
+$B'\cup E_0$, whose half perimeters add up to the half perimeter of $Q$
+plus the length $W(E_0)$ of the common edge.
+\end{proof}
+
+For $A=\{K\}$, $B=\{V\}$ and the line $\ell$ of the proof of
+Theorem~\ref{thm:plane}, the hull of $A\cup B'$ is the segment from $K$ to
+$V'$, which meets $\ell$ at $h\in H$; this is the second case of that
+proof. Statement \emph{(O4)} is the case in which $\ell$ contains a side of
+the controller and $A$, $B$ lie above that side.
+
+\begin{remark}[the mirror bound of \cite{OAR}]\label{rem:mirror}
+The theorem ``Mirror bound'' of \cite{OAR} concerns a word held on a set
+$K_1$, a permutation held on a controller $S$ and the permuted word
+revealed at the point $(-1,1)$. It bounds from below the limit of
+$C_n/(n\log q)$, where $C_n$ is the price of this tensor minus
+$W(K_1)\,n\log q+W(S)\log n!$. Its first two hypotheses concern the
+holding sets $K_0\subseteq K_1$ of the word. The third asks that $S$
+contain the origin, lie in the closed lower half-plane, and that its points
+on the horizontal axis span an interval containing $[-T,T]$ and the
+horizontal projection of $K_0$. By \emph{(O5)}, copying the permutation to
+further points increases the price by at most the increase of
+$W(S)\log n!$, so $C_n$ does not increase when the controller is enlarged.
+Adding to $S$ the origin and two points of the axis, far enough on the two
+sides, therefore shows that the lower bound of that theorem holds, with the
+lower limit of $C_n/(n\log q)$ in the place of its limit, for every finite
+nonempty set $S$ contained in the closed lower half-plane. The horizontal
+extent of the controller is not needed.
+\end{remark}
 
 \begin{remark}
 The values at coincident ends do not determine the values at distinct ends
@@ -869,14 +1116,64 @@ has nonpositive curvature. In it the two copies of every point $p$ are at
 distance $2\dist(p,H)$, as in Remark~\ref{rem:rot}, but points on the two
 rays are joined through the sector by a path shorter than the path through
 $e$. By Proposition~\ref{prop:two} that distance is strictly smaller than
-the price, so this space does not compute it. No argument of this kind is
-available in the open configurations.
+the price, so this space does not compute it. Accordingly the proof of
+Theorem~\ref{thm:plane} does not rest on the distances between the two
+copies of each point for the fixed controller alone: it uses
+Lemma~\ref{lem:mono}, which compares the prices for different controllers.
 \end{remark}
+
+\subsection{What remains open}\label{sec:open}
+
+\begin{conjecture}
+For every spectral point, realized in its complete space of nonpositive
+curvature \cite{OAE,OAR}, and every controller, the price per lane of a
+hidden permutation between a data site $K$ and an output site $V$, after
+the price of the controller is subtracted, is asymptotically $\log q$ times
+the length of the shortest path from $K$ to $V$ through the set of points
+where a copy of the permutation is free.
+\end{conjecture}
+
+The conjecture holds for a one-point controller at every spectral point
+over every field (Theorem~\ref{thm:one}), for every controller at the
+upper quantum functionals of non-crossing families
+(Theorem~\ref{thm:tree}), and, given \cite{OAR}, for every finite
+controller of positive diameter at the price of \cite{OAR} in the plane
+(Theorem~\ref{thm:plane}).
+
+In the plane, Theorem~\ref{thm:plane} settles wires. For a label $U$ of
+dimension $D$ on a set $A$ on the first page and a set $B$ on the second,
+the argument for the upper bound in Proposition~\ref{prop:diag} gives
+\[
+ t(U)\le\bigl(W(A\cup E_0)+W(B\cup E_0)-W(E_0)\bigr)\log D
+\]
+for every finite nonempty $E_0\subset H$, and
+Proposition~\ref{prop:diag} gives $t(U)\ge W(A\cup B')\log D$ for every line
+that separates $H$ from $A\cup B$. For a wire whose segment misses $H$ the
+best upper bound and the best lower bound of this kind coincide, by the
+proof of Theorem~\ref{thm:plane}. For labels on three points they need
+not.
+
+\begin{example}\label{ex:label}
+Let $S=\{(0,0),(0,-1)\}$, $A=\{(-1,1),(1,1)\}$ and $B=\{(0,1)\}$. With
+$E_0=\{(0,0)\}$ the upper bound is
+$W(\{(-1,1),(1,1),(0,0)\})+1=2+\sqrt2\approx3.414$, and no other
+choice of $E_0\subset H$ gives less. The horizontal axis gives the lower bound
+$W(\{(-1,1),(1,1),(0,-1)\})=1+\sqrt5\approx3.236$. No other line gives
+more: the mirror image of $(0,1)$ in a line that separates it from the
+origin lies in the closed unit disc centred at the origin, and on this disc
+the sum of the distances to the two points of $A$ is largest at $(0,-1)$.
+So $t(U)/\log D$ lies between $3.236$ and $3.414$, and we do not know its
+value. The two bounds are the values for two other controllers: if the
+controller is reduced to the point $(0,0)$ the value is $2+\sqrt2$, by
+Theorem~\ref{thm:one}, and if it is enlarged by two far points of the
+horizontal axis the value is $1+\sqrt5$, by \emph{(O4)}.
+\end{example}
 
 \begin{remark}
 The construction in the proof of Proposition~\ref{prop:two}, with several
 families, also shows that $t$ is additive on products of wires between the
-two copies of several points. We do not use this.
+two copies of several points. We do not use this. We do not know whether
+$t$ is additive on products of wires between arbitrary pairs of points.
 \end{remark}
 
 \section{Checks}\label{sec:checks}
@@ -909,8 +1206,20 @@ are consistency checks in small cases, not proofs. Precisely:
 \item \emph{Proposition~\ref{prop:two}.} The regularity of the bipartite
  graph of the matching step is verified for $d=2$, $L=4$ over $\F_2$ and
  all pairs of vectors.
-\item Table~\ref{tab:tripod} and Example~\ref{ex:open} are evaluated from
- the formulas.
+\item \emph{Theorem~\ref{thm:plane} and Proposition~\ref{prop:diag}.} The
+ plane geometry of the proofs is verified on $2000$ random controllers and
+ pairs of points: the line $\ell$ keeps the hull on one closed side and
+ $K$, $V$ strictly on the other, the mirror image of $V$ is at distance
+ $\delta(K,V)$ from $K$, and no line separating the hull from $K$ and $V$
+ gives a larger mirror distance; the configurations are those in which the
+ segment from $K$ to $V$ misses the hull. The identity of half perimeters at the end
+ of the proof of Proposition~\ref{prop:diag} is verified on $3000$ random
+ pairs of sets. The statements \emph{(O1)}--\emph{(O5)} taken from
+ \cite{OAR} are not checked.
+\item Table~\ref{tab:tripod} and Examples \ref{ex:open} and \ref{ex:label}
+ are evaluated from the formulas. In Example~\ref{ex:label} the lower bound
+ is also maximized numerically over the separating lines, and the upper
+ bound is minimized over a grid of subsets of the hull.
 \end{itemize}
 The scripts do not evaluate any quantum functional or Euclidean price.
 

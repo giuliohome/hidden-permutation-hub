@@ -40,7 +40,9 @@ assert abs(math.dist(V, (-1.0, 0.0)) - 1.0) < 1e-12        # which is the distan
 print("worked example, data at O and V, permuted copy added at V: sqrt(2) with a one-point controller at O; "
       "1, the distance from V to the axis, with the controller extended along the axis: PASS")
 
-# The open example of the paper: controller on [0,1] x {0}, K = (-1,1), V = (1,4).
+# The example of the paper with a wire: controller on [0,1] x {0}, K = (-1,1), V = (1,4). The value
+# is the shortest path through the controller (see 09_plane_principle.py); the two numbers below are
+# smaller.
 K, V, V_mirror = (-1.0, 1.0), (1.0, 4.0), (1.0, -4.0)
 through = min(math.dist(K, (i / 10000, 0.0)) + math.dist((i / 10000, 0.0), V) for i in range(10001))
 assert abs(through - (math.sqrt(2) + math.sqrt(17))) < 1e-9          # attained at (0,0)
@@ -50,5 +52,6 @@ assert abs(reflected - math.sqrt(29)) < 1e-12
 crossing = K[0] + (V_mirror[0] - K[0]) * (K[1] / (K[1] - V_mirror[1]))
 assert abs(crossing + 0.6) < 1e-12 and not (0.0 <= crossing <= 1.0)
 assert max(nearest_sum, reflected) < through
-print(f"open example: lower bounds {nearest_sum:.3f} and {reflected:.3f}, upper bound {through:.3f}; "
+print(f"example with a wire: nearest points {nearest_sum:.3f}, mirror image in the line of the controller "
+      f"{reflected:.3f}, shortest path through the controller {through:.3f}; "
       "the reflected segment misses the controller: PASS")

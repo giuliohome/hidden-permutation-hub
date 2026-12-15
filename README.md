@@ -20,7 +20,9 @@ counts of the word.
 The manuscript copies the permutation over a whole region, and there the same law holds in a sharper
 form: **the wire must touch the hull of the controller**. We prove this law for the classical
 prices, meaning the upper quantum functionals of non-crossing families of cuts, which live on trees. The manuscript proves it for its Euclidean price, which lives in the
-plane, and its reflection formula is that case.
+plane, when the controller lies on and below a line and the data and the output lie above its part on
+the line; its reflection formula is that case. **Taking the manuscript's results as given, we prove
+the law in the plane for every finite controller and every pair of points** (Theorem 3).
 
 Every number below is reproduced by a script in `scripts/`. A write-up with complete proofs is in
 [paper/main.pdf](paper/main.pdf).
@@ -88,12 +90,26 @@ subtree spanned by $`C`$. For one data site $`K`$ and one output site $`V`$,
 W_{\bowtie}=\min_{h\,\in\,\mathrm{hull}(C)}\big(d(K,h)+d(h,V)\big).
 ```
 
-**The law.** Theorems 1 and 2 are two cases of one principle, proved here only in these cases. *The price of a hidden permutation is
+**Theorem 3 (the Euclidean plane, any controller; conditional on OpenAI's manuscript).** Let $`J`$ be
+the Euclidean price of the manuscript over $`\mathbb{F}_q`$. Copy the permutation on a finite set
+$`S`$ of points of the plane, of positive diameter and with convex hull $`H`$; put a word of $`n`$
+letters over an alphabet of $`D`$ letters at a point $`K`$ and the permuted word at a point $`V`$.
+Then
+
+```math
+J(T_n)=W(S)\,\log n!\;+\;\min_{h\in H}\big(|K-h|+|h-V|\big)\;n\log D\;+\;o(n).
+```
+
+Here $`K`$ and $`V`$ are arbitrary. The manuscript proves this when $`S`$ lies on and below a line and
+$`K`$, $`V`$ lie above the part of $`S`$ on the line.
+
+**The law.** Theorems 1, 2 and 3 are three cases of one principle. *The price of a hidden permutation is
 the length of the shortest path from the data to the output that touches the hull of its controller,
-measured in the space that realizes the price.* With shared words it is the width of the data and the
-output in two copies of that space glued along the hull. Theorem 1 is the case of a one-point
-controller in any space. Theorem 2 is the case of a tree with any controller. The reflection formula
-of OpenAI's manuscript is the case of the Euclidean plane.
+measured in the space that realizes the price.* Theorem 1 is the case of a one-point
+controller in any space. Theorem 2 is the case of a tree with any controller; there, with shared
+words, the price is the width of the data and the output in two copies of the tree glued along the
+hull. Theorem 3 is the case of the Euclidean plane with any controller, given the manuscript, whose
+reflection formula is the case of a controller on and below a line.
 
 In words: the price of the permuted copy is the length of the **detour through the control**. A direct
 wire from $`K`$ to $`V`$ would cost $`d(K,V)\,n\log q`$; hiding the permutation at $`S`$ replaces it by
@@ -175,6 +191,32 @@ edge of the hull contributes $`n\log q`$ when there are words on both of its sid
 hull contributes $`n\log q`$ for each of the two words held on its side away from the controller. This
 is the count of the edges spanned by the data on one copy of the tree and the output on the other,
 when the two copies are glued along the hull.
+
+**Theorem 3.** Two statements of the manuscript are used. The first is its lemma "Reveal": copying a
+label to further points raises the price by at most the increase of the width times the logarithm of
+the dimension. Applied to the permutation, it says that the normalized price for a controller $`S`$
+is at least the normalized price for any larger controller. The second is its reflection formula:
+for a controller on and below a line, and $`K`$, $`V`$ above the part of the controller on the line,
+the normalized price per lane is the distance from $`K`$ to the mirror image of $`V`$.
+
+The upper bound is the path itself: a point $`h`$ of the hull holds the permutation at no cost, so
+the tensor is contained in two wires through $`h`$. For the lower bound let $`h`$ be the best point of
+the hull, and suppose it is not on the segment from $`K`$ to $`V`$ (otherwise the direct wire gives
+the bound). The ellipse with foci $`K`$ and $`V`$ through $`h`$ has a tangent line $`\ell`$ at $`h`$.
+Because $`h`$ is the best point of a convex set, the whole hull lies on the side of $`\ell`$ away from
+the ellipse. Add to the controller two far points of $`\ell`$, one on each side of $`h`$. The larger
+controller lies on and below $`\ell`$, and $`K`$, $`V`$ lie above its part on $`\ell`$, so the
+manuscript's formula applies to it and gives the distance from $`K`$ to the mirror image of $`V`$ in
+$`\ell`$. By the reflection property of the ellipse this distance is $`|K-h|+|h-V|`$. Since the
+price for the original controller is at least the price for the larger one, the lower bound follows.
+
+*What exactly is assumed.* The tangent line has an arbitrary direction, while the manuscript states
+its formula for the horizontal axis, and its price is not known to take equal values on rotated
+placements. What we use is that the manuscript's proofs in the section on reflection rely only on the
+defining properties of its price (additivity, monotonicity under local maps, homogeneity, the rule for
+direct sums, the bound for moving an index), and that these properties are preserved by rotations. So
+Theorem 3 is conditional on those statements holding for every price with these properties, which is
+how we read the manuscript's proofs.
 
 **Positive characteristic and simple modules.** In characteristic $`p\le n`$ the group algebra is not
 semisimple and the exact decomposition is not available; Theorem 1 does not need it. A second
@@ -278,6 +320,7 @@ and the reflection formula for diagonals is deduced from that lemma by geometry.
 | Any spectral point over any field | any | one point | Theorem 1 |
 | Upper quantum functionals of non-crossing families of cuts, over the complex numbers | a tree | any set of sites | Theorem 2 |
 | The Euclidean price of the manuscript over $`\mathbb{F}_q`$ | the plane | on and below a line, with data and output above its part on the line | the manuscript: "Wire witness" and the corollary on reflected diagonals |
+| The same price | the plane | any finite set of points | Theorem 3, given the manuscript |
 
 In each row the price of the permuted copy is the shortest path from the data to the output through
 the hull of the controller. In the plane, with the controller on a line, that path is the distance to
@@ -326,35 +369,53 @@ on both sides. It is also a class of tensors whose value per lane is determined,
 at every classical spectral point, which bears on the question he raises about structural classes with
 exact formulas.
 
-**How the three cases are proved.** For a one-point controller, by two explicit restrictions. On
-trees, by flattening ranks and entropies, one cut at a time. In the plane, by the manuscript's
-argument, which uses the geometry of its price through the lemma "Controlled vectors": wires exhibited
-inside the tensor certify at most the tripod value, and the rest comes from the Euclidean price itself.
+**How the cases are proved.** For a one-point controller, by two explicit restrictions. On
+trees, by flattening ranks and entropies, one cut at a time. In the plane with the controller on and
+below a line, by the manuscript's argument, which uses the geometry of its price through the lemma
+"Controlled vectors": wires exhibited inside the tensor certify at most the tripod value, and the rest
+comes from the Euclidean price itself. In the plane with any controller, by comparing the controller
+with a larger one along a tangent line, as described above for Theorem 3.
 
-**Beyond the strip.** Taking the manuscript's lemmas as given, its formula extends. Because its price
-depends only on distances, "Controlled vectors" and "Wire witness" apply after a rotation to every
-point outside the hull: a wire between the two copies of a point costs twice its distance to the hull.
-Running the proof of "Wire witness" with two families of vectors instead of one gives, for a wire from
-$`K`$ on one page to $`V`$ on the other, at least the sum of the distances of $`K`$ and $`V`$ to the hull.
-So the law holds whenever $`K`$ and $`V`$ have the same nearest point on the hull, for instance when
-both lie beyond the same end of the controller. Details are in the paper. This extension depends on
-our reading of the manuscript and has not been checked by anyone else.
+**The plane, any controller.** Given the manuscript, the price of a wire from $`K`$ to $`V`$ is the
+shortest path through the hull $`H`$ of the controller, for every finite controller and every pair of
+points. Example: controller on $`[0,1]\times\{0\}`$, $`K=(-1,1)`$, $`V=(1,4)`$. The shortest path
+through the hull passes through $`(0,0)`$ and has length $`\sqrt2+\sqrt{17}\approx5.537`$, and this is
+the value. The nearest points of the hull give only $`4+\sqrt2\approx5.414`$ and the mirror image in
+the line of the controller only $`\sqrt{29}\approx5.385`$; the right mirror is the tangent line to the
+ellipse at $`(0,0)`$. An earlier version of this page listed this example as open.
+
+Three further statements follow from the same comparison; details are in the paper.
+
+- *Hidden matrices.* Among all families of $`d\times d`$ matrices between $`K`$ and $`V`$ selected by
+  a label copied on the controller, the normalized price per unit of $`\log d`$ is at most the
+  shortest path through the hull, and hidden permutations of lanes approach it.
+- *Shared words without the strip.* The manuscript's reflection formula for a word shared on a set
+  $`A`$ and a permuted word shared on a set $`B`$ holds for every line with the controller on one
+  side and $`A`$, $`B`$ on the other, whenever the hull of $`A`$ and of the mirror image of $`B`$
+  meets the line inside $`H`$.
+- *The mirror bound.* The lower bound of the manuscript's theorem "Mirror bound" holds for every
+  finite controller in the closed lower half-plane. The hypothesis that the controller reaches
+  beyond $`\pm T`$ and beyond the holding set along the axis is not needed.
+
+A direct construction, which does not use the manuscript's unfolding of the two pages, covers the case
+in which $`K`$ and $`V`$ have the same nearest point on the hull: running the proof of "Wire witness"
+with two families of vectors instead of one gives at least the sum of the distances of $`K`$ and $`V`$
+to the hull.
+
+All of this depends on our reading of the manuscript and has not been checked by a human expert.
+
+**What is open.** *Shared words in general position.* Example: controller $`\{(0,0),(0,-1)\}`$, word
+shared at $`(-1,1)`$ and $`(1,1)`$, permuted word at $`(0,1)`$. The value per lane lies between
+$`1+\sqrt5\approx3.236`$ and $`2+\sqrt2\approx3.414`$ and is not known. *Other spaces.* The
+conjecture below.
 
 **Conjecture.** The law holds for every spectral point in its complete space of nonpositive curvature;
 the manuscripts realize every spectral point in such a space.
 
-**What is known in the plane, and what is open.** Given the manuscript, the price of a wire from $`K`$ to
-$`V`$ equals the shortest path through the hull $`H`$ of the controller in three cases: one end lies in
-$`H`$; the two ends have the same nearest point of $`H`$; the two ends lie above the same straight part
-of the controller, which is the manuscript's case. All other configurations are open. Example: controller
-on $`[0,1]\times\{0\}`$, $`K=(-1,1)`$, $`V=(1,4)`$. The shortest path through the hull has length
-$`\sqrt2+\sqrt{17}\approx5.537`$, the two lower bounds are $`4+\sqrt2\approx5.414`$ and
-$`\sqrt{29}\approx5.385`$, and the value in between is not known. An earlier version of this page
-described the open case too narrowly; this was pointed out in a review of the paper.
-
-**Roadmap.** Prove or test the conjecture beyond trees and the plane. Give the same treatment to the
-other controlled operation of the manuscript's lower bound, multiplication by a bit. Formalize
-Theorem 1, whose proof is elementary, in Lean.
+**Roadmap.** Decide the value for shared words in general position. Prove or test the conjecture
+beyond trees and the plane. Give the same treatment to the other controlled operation of the
+manuscript's lower bound, multiplication by a bit. Formalize Theorem 1, whose proof is elementary, in
+Lean.
 
 ## Why the control is a hub: non-commutativity
 
@@ -390,7 +451,9 @@ irreducible representations involved.
 | Tripod and plane table | elementary | `07_classical_prices.py` |
 | Wires inside the tensor certify at most the tripod value | flattening ranks are monotone and multiplicative; Crofton's formula | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$ |
 | The law in the Euclidean plane, data and output above the controller | OpenAI's manuscript (cited) | — |
-| The law in the plane for a common nearest point on the hull | conditional on the manuscript's lemmas; proof in the paper | `08_matching.py`: the matching step in the smallest case |
+| Theorem 3: the law in the plane for every controller and every pair of points | conditional on the manuscript's results; proof in the paper | `09_plane_principle.py`: the plane geometry of the proof on 2000 random configurations; it does not check the manuscript's statements |
+| Hidden matrices, shared words without the strip, mirror bound without the extent of the controller | conditional on the manuscript's results; proofs in the paper | `09_plane_principle.py`: the half-perimeter identity and the two examples |
+| Direct construction for a common nearest point on the hull | conditional on the manuscript's lemmas; proof in the paper | `08_matching.py`: the matching step in the smallest case |
 | The law for every spectral point | conjecture | — |
 | Edge support functionals are spectral points over every field | Alman, Li, Pratt | cited |
 
