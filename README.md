@@ -414,8 +414,9 @@ the manuscripts realize every spectral point in such a space.
 
 **Roadmap.** Decide the value for shared words in general position. Prove or test the conjecture
 beyond trees and the plane. Give the same treatment to the other controlled operation of the
-manuscript's lower bound, multiplication by a bit. Formalize Theorem 1, whose proof is elementary, in
-Lean.
+manuscript's lower bound, multiplication by a bit. The deduction of Theorem 3 from the statements of
+the manuscript is formalized in Lean (`lean/PlanePrinciple.lean`); formalize Theorem 1, whose proof is
+elementary.
 
 ## Why the control is a hub: non-commutativity
 
@@ -451,7 +452,7 @@ irreducible representations involved.
 | Tripod and plane table | elementary | `07_classical_prices.py` |
 | Wires inside the tensor certify at most the tripod value | flattening ranks are monotone and multiplicative; Crofton's formula | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$ |
 | The law in the Euclidean plane, data and output above the controller | OpenAI's manuscript (cited) | — |
-| Theorem 3: the law in the plane for every controller and every pair of points | conditional on the manuscript's results; proof in the paper | `09_plane_principle.py`: the plane geometry of the proof on 2000 random configurations; it does not check the manuscript's statements |
+| Theorem 3: the law in the plane for every controller and every pair of points | conditional on the manuscript's results; proof in the paper | `lean/PlanePrinciple.lean`: the deduction of Theorem 3 from four hypotheses on the price (the statements taken from the manuscript), checked with Lean 4 and Mathlib; `09_plane_principle.py`: the plane geometry of the proof on 2000 random configurations. Neither checks the manuscript's statements |
 | Hidden matrices, shared words without the strip, mirror bound without the extent of the controller | conditional on the manuscript's results; proofs in the paper | `09_plane_principle.py`: the half-perimeter identity and the two examples |
 | Direct construction for a common nearest point on the hull | conditional on the manuscript's lemmas; proof in the paper | `08_matching.py`: the matching step in the smallest case |
 | The law for every spectral point | conjecture | — |
@@ -471,6 +472,11 @@ Python 3.8 or later, no dependencies.
 ```
 python scripts/run_all.py
 ```
+
+The Lean file `lean/PlanePrinciple.lean` needs Lean 4 (v4.37.0-rc1) and Mathlib; see `lean/README.md`.
+It proves Theorem 3 from four hypotheses on the price, packaged as the structure `PlanePrice`; the main
+theorems are `PlanePrice.price_eq_shortest_path` and `PlanePrice.price_eq_delta`, and `#print axioms`
+reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Sources
 
