@@ -21,7 +21,8 @@ form: **the wire must touch the hull of the controller**. We prove this law for 
 prices, which live on trees. The manuscript proves it for its Euclidean price, which lives in the
 plane, and its reflection formula is that case.
 
-Every number below is reproduced by a script in `scripts/`.
+Every number below is reproduced by a script in `scripts/`. A write-up with complete proofs is in
+[paper/main.pdf](paper/main.pdf).
 
 ## The theorem
 
@@ -328,10 +329,20 @@ trees, by flattening ranks and entropies, one cut at a time. In the plane, by th
 argument, which uses the geometry of its price through the lemma "Controlled vectors": wires exhibited
 inside the tensor certify at most the tripod value, and the rest comes from the Euclidean price itself.
 
+**Beyond the strip.** Taking the manuscript's lemmas as given, its formula extends. Because its price
+depends only on distances, "Controlled vectors" and "Wire witness" apply after a rotation to every
+point outside the hull: a wire between the two copies of a point costs twice its distance to the hull.
+Running the proof of "Wire witness" with two families of vectors instead of one gives, for a wire from
+$`K`$ on one page to $`V`$ on the other, at least the sum of the distances of $`K`$ and $`V`$ to the hull.
+So the law holds whenever $`K`$ and $`V`$ have the same nearest point on the hull, for instance when
+both lie beyond the same end of the controller. Details are in the paper. This extension depends on
+our reading of the manuscript and has not been checked by anyone else.
+
 **Conjecture.** The law holds for every spectral point in its complete space of nonpositive curvature;
-the manuscripts realize every spectral point in such a space. In the plane this would give the exact
-value also when the data and the output are not above the controller, where the manuscript proves an
-inequality.
+the manuscripts realize every spectral point in such a space. In the plane the open case is the one
+where the shortest path through the hull passes through the nearest point of neither end and the
+reflected segment misses the controller: for example the data above the controller and the output
+beyond its end.
 
 **Roadmap.** Prove or test the conjecture beyond trees and the plane. Give the same treatment to the
 other controlled operation of the manuscript's lower bound, multiplication by a bit. Formalize
@@ -370,13 +381,16 @@ irreducible representations involved.
 | Theorem 3 | proved above from the definition of the quantum functionals and a theorem of Vrana and Zuiddam | `07_classical_prices.py`: flattening ranks for random assignments of the labels, 578 cuts; the tree bookkeeping on 3000 random trees; entropies against log ranks |
 | Tripod and plane table | elementary | `07_classical_prices.py` |
 | Wires inside the tensor certify at most the tripod value | flattening ranks are monotone and multiplicative; Crofton's formula | `06_general_case.py`: flattening ranks of the smallest example over a large prime and over $`\mathbb{F}_q`$ |
-| The law in the Euclidean plane | OpenAI's manuscript (cited) | — |
+| The law in the Euclidean plane, data and output above the controller | OpenAI's manuscript (cited) | — |
+| The law in the plane for a common nearest point on the hull | conditional on the manuscript's lemmas; proof in the paper | `08_matching.py`: the matching step in the smallest case |
 | The law for every spectral point | conjecture | — |
 | Edge support functionals are spectral points over every field | Alman, Li, Pratt | cited |
 
 We did not find Theorems 1, 2 and 3, the law in this form or the entanglement reading in the
 literature; the ingredients are standard. That a Euclidean spectral point and a quantum functional
-with equal set weights can differ on general tensors is an observation of Zhou.
+with equal set weights can differ on general tensors is an observation of Zhou. That the known
+explicit spectral points give exactly tree metrics on wires is proved in the Hexagon preprint cited
+below.
 
 ## Reproducing the checks
 
@@ -404,6 +418,9 @@ python scripts/run_all.py
   weighted product of the flattening ranks.
 - H. Zhou, [*Asymptotic spectral geometry and the complexity of tensors*](https://arxiv.org/abs/2611.38525):
   cut mixtures, Euclidean evaluations and open problems.
+- [*Known explicit points of the asymptotic spectrum give only tree metrics on wires*](https://hexagonmath.org/2612.01168v1),
+  Hexagon preprint 2612.01168 (contributor F. Alderliefste): the known explicit spectral points give
+  tree metrics, and the Euclidean ones lie outside their closure.
 - D. Benson, P. Etingof, V. Ostrik, [*New incompressible symmetric tensor categories in positive characteristic*](https://arxiv.org/abs/2003.10499).
 - Earlier notes on the introductory sketch of the manuscript: [rh-slopes-torsion-notes](https://github.com/giuliohome/rh-slopes-torsion-notes).
 

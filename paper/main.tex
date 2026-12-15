@@ -1,0 +1,813 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sym}{\mathfrak{S}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\tw}{W_{\bowtie}}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\authorname}{Giulio Chessa}
+
+\title[The price of a hidden permutation]{The price of a hidden permutation}
+\author{\authorname}
+\date{December 15, 2026}
+
+\begin{document}
+
+\begin{abstract}
+A word, a permutation and the permuted word are placed on finitely many
+sites, each label possibly copied on several sites. We determine the
+value of this tensor at points of Strassen's asymptotic spectrum in two
+situations. If the permutation is held at one site, every spectral point
+over every field gives, up to $O(\log n)$, the value of two shared labels
+meeting at that site; the proof consists of two explicit restrictions with
+integer coefficients and uses standard polytabloids. If the permutation is
+copied on an arbitrary set of sites, the controller, every quantum
+functional of Christandl, Vrana and Zuiddam gives the length spanned by the
+data and the output in two copies of the tree that realizes the functional,
+glued along the hull of the controller. Both statements say that the wire
+from the data to the output must touch the hull of the controller. In the
+Euclidean plane the same statement is the reflection formula in OpenAI's
+manuscript on the extended Riemann hypothesis. Taking the lemmas of that
+manuscript as given, we extend its formula to all pairs of points that have
+a common nearest point on the hull, and we isolate the case that remains
+open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In December 2026 OpenAI released a manuscript proving the Riemann
+hypothesis for all Dedekind zeta functions \cite{OAR}, together with a
+formalization in Lean. Its lower bound uses the \emph{prices} of
+\cite{OAE}: scaled logarithms of points of Strassen's asymptotic spectrum
+of tensors \cite{Str}, attached to tensors whose indices are placed at
+points of a Euclidean space. One step, called reflection by a controlled
+permutation, concerns the following tensor. A word $Y$ of $n$ letters is
+held at some points, a permutation $\pi$ of the $n$ positions is held at
+other points, and the permuted word $\pi Y$ is revealed at a further point.
+The manuscript shows that the price of the permuted copy is the one it
+would have at the mirror image of that point across the line where the
+permutation is known.
+
+This note studies that tensor on its own, at arbitrary spectral points.
+Sites are abstract; no geometry is assumed.
+
+\subsection*{Results}
+Let $q\ge 2$ and $n\ge 1$. The symmetric group $\Sym_n$ acts on words
+$Y\in[q]^n$ by $(\pi Y)_{\pi(i)}=Y_i$. On a finite set $P$ of sites, let
+every site hold some of the three labels $Y$, $\pi$, $\pi Y$, each label
+being held somewhere, and let $T_n$ be the sum over all $(\pi,Y)$ of the
+corresponding product of basis vectors (Definition~\ref{def:tensor}). Write
+$A$, $C$, $B$ for the sets of sites holding $Y$, $\pi$, $\pi Y$. We call
+$C$ the \emph{controller}. A spectral point $F$ assigns to a label of
+dimension $D$ copied on a set $X$ of sites the value $D^{W(X)}$, and
+$W(X)$ is the \emph{width} of $X$; for two sites it is their distance
+$d(i,j)$.
+
+\begin{theorem}[one-point controller]\label{thm:one}
+Let $C=\{s\}$, where $s$ holds only the permutation. Over every field and
+for every spectral point $F$ on $P$,
+\begin{align*}
+ \bigl(W(A\cup s)+W(B\cup s)\bigr)\log d_n&\le\log F(T_n)\\
+ &\le\bigl(W(A\cup s)+W(B\cup s)\bigr)\,n\log q ,
+\end{align*}
+where $d_n\ge q^n/(n+1)^{(q-1)(q+2)/2}$ is the largest number of standard
+Young tableaux of a shape with $n$ boxes and at most $q$ rows. In
+particular, for one data site $K$ and one output site $V$,
+\[
+ \log F(T_n)=\bigl(d(s,K)+d(s,V)\bigr)\,n\log q-O(\log n).
+\]
+\end{theorem}
+
+Thus hiding the permutation at $s$ replaces a wire from $K$ to $V$ by two
+wires through $s$. Theorem~\ref{thm:one} uses no semisimplicity: it is
+proved by exhibiting, with integer coefficients, two shared labels inside
+$T_n$ and $T_n$ inside two shared labels. In characteristic zero the
+decomposition of $T_n$ is exact (Theorem~\ref{thm:exact}).
+
+The spectral points known explicitly are the support functionals of
+Strassen and the quantum functionals of Christandl, Vrana and Zuiddam
+\cite{CVZ}, with their extensions to non-crossing families of cuts
+\cite{VZ}. Their wire metrics are tree metrics \cite{Ald}. For these points
+the controller may be any set.
+
+\begin{theorem}[tree prices]\label{thm:tree}
+Over $\C$, let $F$ be the upper quantum functional of a non-crossing family
+of cuts of $P$ with weights $\theta$, and let $\mathcal T$ be the tree that
+realizes it. Then
+\[
+ \Bigl|\log F(T_n)-W(C)\log n!-\tw\,n\log q\Bigr|\ \le\ (q^2-1)\log(n+1),
+\]
+where $W(C)$ is the length of the hull of the controller, that is of the
+subtree spanned by $C$, and $\tw$ is the length spanned by the data sites
+on one copy of $\mathcal T$ and the output sites on a second copy, the two
+copies being glued along the hull of the controller. For one data site $K$
+and one output site $V$,
+\[
+ \tw=\min_{h\in\hull(C)}\bigl(d(K,h)+d(h,V)\bigr).
+\]
+\end{theorem}
+
+Theorems \ref{thm:one} and \ref{thm:tree} are instances of one statement.
+
+\begin{quote}
+\emph{The price of a hidden permutation is the length of the shortest path
+from the data to the output that touches the hull of its controller,
+measured in the space that realizes the price.}
+\end{quote}
+
+In OpenAI's manuscript the space is the Euclidean plane, the controller
+lies on and below a line, and the data and the output lie above the part of
+the controller on that line. The shortest path through the hull is then the
+distance to the mirror image, and the statement is the reflection formula
+of \cite{OAR}. Section~\ref{sec:euclid} compares the three cases. The same
+three distances can be realized in a tripod and in the plane, and the two
+realizations give the hidden permutation different values
+(Table~\ref{tab:tripod}); this is an explicit family on which a Euclidean
+spectral point and a quantum functional with equal set weights differ, a
+phenomenon observed in general by Zhou \cite{Zhou}.
+
+Finally we take the lemmas of \cite{OAR} as given and extend its formula.
+
+\begin{proposition}[two-ended wire witness; conditional on \cite{OAR}]\label{prop:two}
+In the setting of the reflection section of \cite{OAR}, let $H$ be the
+convex hull of the controller and let $K$, $V$ be points of the plane
+outside $H$. The price per lane of a wire of dimension $D$ from $K$ on the
+first page to $V$ on the second page is at least
+$\bigl(\dist(K,H)+\dist(V,H)\bigr)\log D$. If $K$ and $V$ have the same
+nearest point $h$ of $H$, it equals $\bigl(|K-h|+|h-V|\bigr)\log D$.
+\end{proposition}
+
+The case in which the shortest path through the hull does not pass through
+the nearest point of either end remains open (Section~\ref{sec:open}).
+
+\subsection*{Related work}
+The asymptotic spectrum was introduced by Strassen \cite{Str}. Edge support
+functionals are spectral points over every field \cite{ALP}. Vrana and
+Zuiddam \cite{VZ} prove that the upper quantum functionals of non-crossing
+families are spectral points and characterize them as the largest spectral
+points below weighted products of flattening ranks; we use this in
+Section~\ref{sec:tree}. That the known explicit families give exactly tree
+metrics on wires, and that Euclidean spectral points lie outside their
+closure, is Theorem~A of \cite{Ald}. Zhou \cite{Zhou} develops the geometry
+of spectral prices systematically and asks which structural classes of
+tensors admit exact formulas; the tensors $T_n$ are such a class at every
+tree price, and at every spectral point when the controller is one site.
+The decomposition of the structure tensor of a group algebra into matrix
+multiplication tensors, which underlies Theorem~\ref{thm:exact}, is
+classical.
+
+\subsection*{Verification and use of AI}
+The statements of Sections \ref{sec:one}--\ref{sec:tree} are accompanied by
+scripts that check, in small cases, the independence lemma in
+characteristics $0$, $2$ and $3$, the flattening ranks, and the
+combinatorial identity behind Theorem~\ref{thm:tree}; see
+Section~\ref{sec:checks}. The mathematics and the text were produced in a
+dialogue with Claude (Anthropic). The author directed the work and takes
+responsibility for it. No independent expert has checked it.
+Proposition~\ref{prop:two} depends on our reading of \cite{OAR} and should
+be regarded as conditional in that sense as well.
+
+\section{Setting}
+
+\subsection{Tensors on sites and spectral points}
+Let $k$ be a field and $P$ a finite set of sites, $|P|\ge 2$. A tensor on
+$P$ is an element of $\bigotimes_{p\in P}V_p$ for finite-dimensional
+$k$-vector spaces $V_p$. A tensor $T'$ is a \emph{restriction} of $T$,
+written $T'\le T$, if $T'=(\bigotimes_p\alpha_p)T$ for linear maps
+$\alpha_p$. Tensor products and direct sums are taken site by site. A
+\emph{spectral point} is a map $F$ from tensors on $P$ to $\R_{\ge0}$ that
+is monotone under restriction, multiplicative under tensor product,
+additive under direct sum, and takes the value $r$ on the unit tensor
+$\sum_{j=1}^r\bigotimes_{p}e_j$ \cite{Str}.
+
+For a nonempty $X\subseteq P$ and $D\ge1$ let
+$\Delta_X(D)=\sum_{j=1}^D\bigotimes_{p\in X}e_j$, with a one-dimensional
+factor at the sites outside $X$. We call it a \emph{diagonal}, and a
+\emph{wire} if $|X|=2$. The function $D\mapsto F(\Delta_X(D))$ is
+multiplicative and nondecreasing, hence equal to $D^{W(X)}$ for a real
+number $W(X)=W_F(X)\in[0,1]$, the \emph{width} of $X$. A singleton has
+width zero. We write $d(i,j)=W(\{i,j\})$.
+
+\subsection{The tensor}
+
+\begin{definition}\label{def:tensor}
+A \emph{role assignment} gives every site $p$ a subset $\rho(p)$ of the
+three labels $\{Y,\pi,b\}$, each label being assigned to at least one site.
+For $(\pi,Y)\in\Sym_n\times[q]^n$ let $\ell_p(\pi,Y)$ be the tuple of the
+values of the labels in $\rho(p)$, where $b=\pi Y$. Let $V_p$ have a basis
+indexed by the possible values of $\ell_p$. Then
+\[
+ T_n=\sum_{\pi\in\Sym_n}\ \sum_{Y\in[q]^n}\ \bigotimes_{p\in P}
+ e_{\ell_p(\pi,Y)} .
+\]
+We write $A$, $C$, $B$ for the sets of sites whose roles contain $Y$,
+$\pi$, $b$, and call $C$ the controller.
+\end{definition}
+
+With three sites $K$, $s$, $V$ holding $Y$, $\pi$, $b$ respectively,
+$T_n=\sum_{\pi,Y}e_Y\otimes e_\pi\otimes e_{\pi Y}$ is the structure tensor
+of the action of $\Sym_n$ on words.
+
+\section{A one-point controller}\label{sec:one}
+
+Throughout this section $C=\{s\}$, the site $s$ holds only $\pi$, and $A$,
+$B$ are nonempty subsets of $P\setminus\{s\}$, possibly overlapping. We
+write $A\cup s$ for $A\cup\{s\}$.
+
+\subsection{Tableaux}
+We recall standard facts; see \cite[\S\S 4, 8]{James} and
+\cite[Sections 2.3--2.5]{Sagan}. Let $\lambda$ be a partition of $n$ with at
+most $q$ rows. A tableau of shape $\lambda$ is a bijective filling of the
+diagram by $1,\dots,n$; it is standard if rows and columns increase. The
+group $\Sym_n$ acts on tableaux through the entries. The \emph{tabloid}
+$\{t\}$ of a tableau $t$ is its class under permutations of the entries
+within rows. We identify $\{t\}$ with the word in $[q]^n$ whose letter at
+position $x$ is the row of $x$ in $t$; then $\pi\{t\}=\{\pi t\}$ is the
+action on words. Let $C_t$ be the column group of $t$ and
+\[
+ \kappa_t=\sum_{\sigma\in C_t}\sgn(\sigma)\,\sigma ,\qquad
+ e_t=\kappa_t\{t\}
+\]
+the polytabloid of $t$, an integer combination of tabloids. Let
+$\langle\ ,\ \rangle$ be the bilinear form for which tabloids are
+orthonormal. We use three facts.
+\begin{enumerate}
+\item[(a)] For tableaux $t,u$ of shape $\lambda$,
+ $\kappa_t\{u\}=\langle e_t,\{u\}\rangle\,e_t$ and
+ $\langle e_t,\{u\}\rangle\in\{0,1,-1\}$.
+\item[(b)] $\pi e_t=e_{\pi t}$ for $\pi\in\Sym_n$.
+\item[(c)] If $t,u$ are standard and $\langle e_t,\{u\}\rangle\neq0$, then
+ $\{u\}\trianglelefteq\{t\}$ in the dominance order of tabloids, and
+ $\langle e_t,\{t\}\rangle=1$.
+\end{enumerate}
+For (a): if two entries of a column of $t$ lie in the same row of $u$, the
+transposition $\tau$ exchanging them fixes $\{u\}$, and writing $\kappa_t$
+as a sum of terms $\sgn(\sigma)\sigma(1-\tau)$ over coset representatives
+gives $\kappa_t\{u\}=0$; no tabloid $\{\sigma t\}$ with $\sigma\in C_t$ has
+this property, so $\langle e_t,\{u\}\rangle=0$ as well. Otherwise
+$\{u\}=\{\sigma_0t\}$ for a unique $\sigma_0\in C_t$, and both sides equal
+$\sgn(\sigma_0)e_t$. Fact (c) is the lemma behind the linear independence
+of the standard polytabloids over every ring.
+
+Let $t_1,\dots,t_d$ be the standard tableaux of shape $\lambda$, so that
+$d=d_\lambda$, and let $Y_i$ be the word of $\{t_i\}$.
+
+\begin{lemma}[independence]\label{lem:indep}
+Over every field, the $d^2$ vectors
+\[
+ w_{ij}=\sum_{\pi:\ \pi Y_i=Y_j}e_\pi\ \in k^{\Sym_n}\qquad(1\le i,j\le d)
+\]
+are linearly independent. More precisely, there is a matrix with integer
+entries that sends $w_{ij}$ to the basis vector $e_i\otimes e_j$.
+\end{lemma}
+
+\begin{proof}
+View a vector of $\Z^{\Sym_n}$ as a function on $\Sym_n$, so that
+$w_{ij}(\pi)=1$ if $\pi\{t_i\}=\{t_j\}$ and $0$ otherwise. For standard
+tableaux $u,u'$ let $\pi_{uu'}$ be the permutation with $\pi_{uu'}u=u'$,
+and define the integer functional
+\[
+ \Phi_{uu'}(f)=\sum_{\sigma\in C_u}\sgn(\sigma)\,f(\pi_{uu'}\sigma^{-1}).
+\]
+Since $\pi_{uu'}\sigma^{-1}\{t_i\}=\{t_j\}$ if and only if
+$\sigma\,\pi_{uu'}^{-1}\{t_j\}=\{t_i\}$, facts (a) and (b) give
+\begin{align*}
+ \Phi_{uu'}(w_{ij})
+ &=\bigl\langle\kappa_u\,\pi_{uu'}^{-1}\{t_j\},\{t_i\}\bigr\rangle
+ =\bigl\langle e_u,\pi_{uu'}^{-1}\{t_j\}\bigr\rangle\,
+  \bigl\langle e_u,\{t_i\}\bigr\rangle\\
+ &=\bigl\langle e_{u'},\{t_j\}\bigr\rangle\,
+  \bigl\langle e_u,\{t_i\}\bigr\rangle .
+\end{align*}
+Thus the matrix $\bigl(\Phi_{uu'}(w_{ij})\bigr)$, with rows indexed by
+$(u,u')$ and columns by $(i,j)$, is the Kronecker square of
+$c=(\langle e_u,\{t_i\}\rangle)_{u,i}$. By (c) the matrix $c$ is
+unitriangular for any linear extension of the dominance order, so it is
+invertible over $\Z$, and so is its Kronecker square. Composing $\Phi$ with
+the inverse gives the required integer matrix.
+\end{proof}
+
+\subsection{Proof of the theorem on a one-point controller}
+
+\emph{Upper bound.} In $\Delta_{A\cup s}(q^n)\otimes\Delta_{B\cup s}(q^n)$
+the site $s$ holds a pair of words $(Y,Z)$, a site of $A$ holds $Y$ and a
+site of $B$ holds $Z$. Apply at $s$ the linear map
+$e_Y\otimes e_Z\mapsto\sum_{\pi:\,\pi Y=Z}e_\pi$ and the identity elsewhere.
+The result is $T_n$. Hence
+$F(T_n)\le q^{\,n(W(A\cup s)+W(B\cup s))}$.
+
+\emph{Lower bound.} Choose $\lambda$ with $d_\lambda=d_n$ and words
+$Y_1,\dots,Y_d$ as above. At one site of $A$ apply the projection onto the
+span of the basis vectors whose word is some $Y_i$, and at one site of $B$
+the projection onto those whose word is some $Y_j$; if the two sites
+coincide, apply both conditions. The tensor becomes
+\[
+ \sum_{i,j}\ e_{Y_i}^{\otimes A}\otimes w_{ij}\otimes e_{Y_j}^{\otimes B},
+\]
+with the evident meaning at sites of $A\cap B$. By Lemma~\ref{lem:indep}
+there is a linear map at $s$ sending $w_{ij}$ to $e_i\otimes e_j$. Relabel
+$e_{Y_i}\mapsto e_i$ on $A$ and $e_{Y_j}\mapsto e_j$ on $B$. We obtain
+\[
+ \Delta_{A\cup s}(d)\otimes\Delta_{B\cup s}(d)\le T_n ,
+ \qquad\text{whence}\qquad F(T_n)\ge d^{\,W(A\cup s)+W(B\cup s)} .
+\]
+
+\emph{Size of $d_n$.} The Robinson--Schensted--Knuth correspondence gives
+$\sum_\lambda d_\lambda m_\lambda=q^n$, the sum over partitions of $n$ with
+at most $q$ rows, where $m_\lambda$ is the number of semistandard tableaux
+of shape $\lambda$ with entries in $[q]$. There are at most $(n+1)^{q-1}$
+such partitions, and $m_\lambda\le(n+1)^{q(q-1)/2}$ by the Weyl dimension
+formula. \qed
+
+\begin{remark}
+The proof gives the same bounds when $s$ also holds one or both words,
+since $s$ can then apply the corresponding projections itself. Both
+restrictions have integer coefficients. Every functional that is monotone
+under restriction therefore takes on $T_n$ a value between its values on
+the products of the two diagonals of dimensions $d_n$ and $q^n$.
+\end{remark}
+
+\subsection{The exact formula in characteristic zero}
+
+\begin{theorem}\label{thm:exact}
+Let $P=\{K,s,V\}$ with roles $Y$, $\pi$, $b$, and let the characteristic of
+$k$ be zero or larger than $n$. Up to invertible maps at each site and a
+zero part,
+\[
+ T_n\ \cong\ \bigoplus_{\lambda}\ \langle d_\lambda,d_\lambda,m_\lambda\rangle ,
+ \qquad
+ F(T_n)=\sum_\lambda d_\lambda^{\,d(s,K)+d(s,V)}\,m_\lambda^{\,d(K,V)}
+\]
+for every spectral point $F$, where $\lambda$ runs over the partitions of
+$n$ with at most $q$ rows and $\langle d,d,m\rangle$ is the product of
+wires of dimension $d$ from $s$ to $K$ and from $s$ to $V$ and of a wire of
+dimension $m$ from $K$ to $V$.
+\end{theorem}
+
+\begin{proof}
+$T_n$ is the structure tensor of the module $(k^q)^{\otimes n}$ over the
+group algebra of $\Sym_n$. The algebra is split semisimple, isomorphic to
+$\prod_\lambda M_{d_\lambda}(k)$ over all partitions of $n$, and by
+Schur--Weyl duality the module is the sum over $\lambda$ with at most $q$
+rows of $m_\lambda$ copies of the simple module of dimension $d_\lambda$.
+The structure tensor of $m$ copies of the standard module of $M_d(k)$ is
+$\langle d,d,m\rangle$, and the factors with no copies contribute zero.
+Spectral points are additive and multiplicative.
+\end{proof}
+
+The same argument applies to any finite group acting on a finite set over a
+field where the group algebra is split semisimple. An abelian group has all
+$d_\lambda=1$ and routes nothing through $s$.
+
+\begin{remark}[entanglement]
+Over $\C$, normalizing $T_n$ gives a state of three parties. It is obtained
+from $n\log q$ maximally entangled bits between $K$ and $V$ by a
+permutation of $V$'s half controlled by a uniform superposition at $s$.
+Theorem~\ref{thm:exact} says that in the sector $\lambda$, of probability
+$p_\lambda=d_\lambda m_\lambda/q^n$, the state is a product of three
+maximally entangled pairs of dimensions $d_\lambda$, $d_\lambda$,
+$m_\lambda$. Hence
+$I(K{:}V)=H(p)+2\,\E_p\log m_\lambda=O(\log n)$ and
+$I(K{:}s)=I(V{:}s)=2n\log q-I(K{:}V)$: the controller becomes a hub.
+\end{remark}
+
+\begin{remark}[positive characteristic]
+In characteristic $p\le n$ a second route gives the leading term. A simple
+constituent of dimension $m$ of the module $(k^q)^{\otimes n}$ is
+absolutely simple, so $T_n$ restricts to two wires of dimension $m$ through
+$s$, and the largest such $m$ is $q^{\,n-o(n)}$ by the theorem of
+Coulembier, Ostrik and Tubbenhauer on the number of indecomposable summands
+of tensor powers \cite{COT}. Theorem~\ref{thm:one} gives the sharper error
+$O(\log n)$ without it.
+\end{remark}
+
+\section{Tree prices and an arbitrary controller}\label{sec:tree}
+
+In this section $k=\C$ and the role assignment is arbitrary.
+
+\subsection{Quantum functionals}
+A \emph{cut} is a bipartition of $P$ into two nonempty parts. A family
+$\mathcal B$ of cuts is non-crossing if for any two of its members some
+part of one is contained in some part of the other. Let $\theta$ be a
+probability distribution on $\mathcal B$ and let $F=F^\theta$ be the upper
+quantum functional of \cite[Definition 3.14]{CVZ}. Write $\rk_b$ for the
+rank of the flattening across $b$. We use:
+\begin{enumerate}
+\item[(Q1)] $F$ is a spectral point and
+ $F\le\prod_{b\in\mathcal B}\rk_b^{\theta(b)}$; in fact $F$ is the largest
+ spectral point below this product \cite[Theorem 6.8]{VZ}.
+\item[(Q2)] For a nonzero tensor $t$ with normalization
+ $\psi=t/\|t\|$, $\log F(t)\ge\sum_{b\in\mathcal B}\theta(b)\,H_b(t)$,
+ where $H_b(t)$ is the entropy of the reduced state of $\psi$ on one part
+ of $b$.
+\end{enumerate}
+For (Q2), recall that $\log F(t)$ is the supremum of
+$\sum_b\theta(b)H(\lambda_b/N)$ over $N$ and partitions $\lambda_b$ of $N$
+such that the product of the isotypic projections $P^b_{\lambda_b}$ does
+not annihilate $t^{\otimes N}$; these projections commute
+\cite[Section 6.7]{VZ}. For each $b$, the measure
+$\lambda\mapsto\|P^b_\lambda\psi^{\otimes N}\|^2$ concentrates, as
+$N\to\infty$, on diagrams with $\lambda/N$ close to the spectrum of the
+reduced state \cite{KW,CM}. Since the projections commute and each family
+sums to the identity, the joint measure is a probability measure with these
+marginals, so some tuple with every $\lambda_b/N$ close to the corresponding
+spectrum has nonzero weight. Continuity of the entropy gives (Q2).
+
+A non-crossing family is the set of edges of a tree $\mathcal T$ with a map
+from $P$ to its vertices, and conversely \cite{Bun}; the weights are edge
+lengths. For
+$X\subseteq P$ put $W(X)=\sum_b\theta(b)\,[\,b\text{ splits }X\,]$, the
+length of the subtree spanned by $X$. By (Q1) and (Q2) applied to
+$\Delta_X(D)$, whose reduced states are flat, $F(\Delta_X(D))=D^{W(X)}$, so
+this is the width of $X$. That the explicit families of spectral points
+give exactly tree metrics on wires is \cite[Theorem A]{Ald}.
+
+\subsection{One cut}
+Let $b=(L\mid R)$ be a cut. A part \emph{holds} a label if one of its sites
+does. Let $N_\tau$ be the number of words of type $\tau$, where the type of
+a word is its vector of letter counts, and let
+$p_\lambda=d_\lambda m_\lambda/q^n$.
+
+\begin{lemma}\label{lem:cut}
+The flattening rank and the entropy of $T_n$ across $b$ are as follows.
+\begin{enumerate}
+\item[(i)] If both parts hold $\pi$: the rank is $n!\,q^n$ if both parts
+ hold a word and $n!$ otherwise, and the entropy is the logarithm of the
+ rank.
+\item[(ii)] If $R$ holds $\pi$ and $L$ does not, and $L$ holds no word: the
+ rank is $1$.
+\item[(iii)] If $R$ holds $\pi$ and $L$ holds exactly one of the two words:
+ the rank is $q^n$ and the entropy is $n\log q$.
+\item[(iv)] If $R$ holds $\pi$ and a word, and $L$ holds both words and no
+ $\pi$: the rank is $\sum_\tau N_\tau^2$ and the entropy is
+ $n\log q+\sum_\tau q^{-n}N_\tau\log N_\tau$.
+\item[(v)] If $R$ holds only $\pi$ and $L$ holds both words: the rank is
+ $\sum_\lambda d_\lambda^2$ and the entropy is
+ $H(p)+2\sum_\lambda p_\lambda\log d_\lambda$.
+\end{enumerate}
+In cases \emph{(iv)} and \emph{(v)} the rank is at most $q^{2n}$ and the
+entropy is at least $2n\log q-(q^2-1)\log(n+1)$.
+\end{lemma}
+
+\begin{proof}
+The flattening is $\sum_{\pi,Y}e_{\ell_L(\pi,Y)}\otimes e_{\ell_R(\pi,Y)}$,
+where $\ell_L,\ell_R$ collect the labels held by the two parts. A part that
+holds $\pi$ and a word determines $(\pi,Y)$.
+
+(i) If both parts hold a word, $\ell_L$ and $\ell_R$ are injective. If only
+$L$ does, $\ell_R=\pi$ and the vectors $\sum_Ye_{\ell_L(\pi,Y)}$ have
+disjoint supports and equal norms. (ii) is clear. (iii) Say $L$ holds $Y$
+only. The other word is held in $R$, so $R$ determines $(\pi,Y)$, and the
+flattening is $\sum_Ye_Y\otimes\sum_\pi e_{\ell_R(\pi,Y)}$ with disjoint
+supports and equal norms. (iv) Now the flattening is
+$\sum_{(Y,Z)}e_{(Y,Z)}\otimes\sum_{\pi:\pi Y=Z}e_{\ell_R(\pi,Y)}$ over
+pairs of words of equal type, with disjoint supports and squared norms
+$n!/N_{\tau(Y)}$. (v) The flattening is
+$\sum_\pi\bigl(\sum_Ye_{(Y,\pi Y)}\bigr)\otimes e_\pi$. Its rank is the
+dimension of the span of the permutation matrices of $\Sym_n$ acting on
+$(\C^q)^{\otimes n}$, and its reduced state on $L$ is the state on $K,V$ of
+Theorem~\ref{thm:exact}, with eigenvalues $p_\lambda/d_\lambda^2$ of
+multiplicity $d_\lambda^2$.
+
+For the bounds, $\sum_\tau q^{-n}N_\tau\log N_\tau=n\log q-H(\tau)$, where
+$H(\tau)\le(q-1)\log(n+1)$ is the entropy of the type of a uniform word,
+and $H(p)+2\sum p_\lambda\log d_\lambda
+=2n\log q-H(p)-2\sum p_\lambda\log m_\lambda$, with
+$H(p)\le(q-1)\log(n+1)$ and $\log m_\lambda\le\frac{q(q-1)}2\log(n+1)$.
+\end{proof}
+
+\subsection{Proof of the theorem on tree prices}
+For a cut $b=(L\mid R)$ let $c_b=1$ if both parts hold $\pi$ and $c_b=0$
+otherwise. If $c_b=1$ let $u_b=1$ if both parts hold a word and $u_b=0$
+otherwise. If $c_b=0$ and $R$ holds $\pi$, let $u_b$ be the number of words
+held by $L$. By Lemma~\ref{lem:cut}, for every cut
+\begin{align*}
+ H_b(T_n)&\ge c_b\log n!+u_b\,n\log q-(q^2-1)\log(n+1),\\
+ H_b(T_n)&\le\log\rk_b(T_n)\le c_b\log n!+u_b\,n\log q .
+\end{align*}
+By (Q1) and (Q2), $\log F(T_n)$ lies between the $\theta$-averages of the
+two right-hand sides. It remains to identify the averages.
+
+The cuts with $c_b=1$ are those that split $C$, so
+$\sum_b\theta(b)c_b=W(C)$; in the tree they are the edges of the hull of
+$C$. Let $\mathcal T_{\bowtie}$ be the tree obtained from two copies
+$\mathcal T^{(1)},\mathcal T^{(2)}$ of $\mathcal T$ by identifying the two
+copies of the hull of $C$ (of the vertex of $C$, if all sites of $C$ lie at
+one vertex). Mark the copies in $\mathcal T^{(1)}$ of the sites of $A$ and
+the copies in $\mathcal T^{(2)}$ of the sites of $B$, and let $\tw$ be the
+length of the subtree of $\mathcal T_{\bowtie}$ spanned by the marked
+vertices.
+
+\begin{lemma}\label{lem:span}
+$\sum_b\theta(b)\,u_b=\tw$. If $A=\{K\}$ and $B=\{V\}$, then
+\[
+ \tw=\min_{h\in\hull(C)}\bigl(d(K,h)+d(h,V)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+An edge of a tree lies in the subtree spanned by a set of vertices exactly
+when both components of its complement contain a vertex of the set. An
+edge $b$ of the hull occurs once in $\mathcal T_{\bowtie}$, and both
+components contain a marked vertex exactly when both parts of $b$ hold a
+word. An edge $b=(L\mid R)$ outside the hull, with $C$ in $R$, occurs
+twice. Removing its copy in $\mathcal T^{(1)}$ separates the copy of $L$ in
+$\mathcal T^{(1)}$ from the rest, which contains all marked copies of $B$.
+So this copy is spanned exactly when $L$ holds $Y$, and likewise the copy
+in $\mathcal T^{(2)}$ is spanned exactly when $L$ holds $b$. The total is
+$u_b$. With one data site and one output site the spanned subtree is the
+path between them in $\mathcal T_{\bowtie}$, which passes through the hull.
+\end{proof}
+
+This proves Theorem~\ref{thm:tree}. \qed
+
+\begin{remark}
+For a one-point controller Theorem~\ref{thm:tree} agrees with
+Theorem~\ref{thm:one}: the two copies of the tree are glued at one vertex.
+With at least two controller sites the value does not depend on where the
+words sit relative to individual controller sites, only relative to the
+hull.
+\end{remark}
+
+\section{The Euclidean plane}\label{sec:euclid}
+
+\subsection{The setting of the manuscript}
+We recall what we use from the section ``Reflection by a controlled
+permutation'' of \cite{OAR}, December 11 edition, and from \cite{OAE}. Over
+$\F_q$ there is a price $J$ on tensors whose indices are placed at points of
+the plane. On each finite set of at least two points it is a positive
+multiple of the logarithm of a spectral point; it depends only on the
+distances and is homogeneous of degree one in them, as in
+\cite[Theorem 1.1]{OAE}; a label of dimension
+$D$ copied on a finite set $X$ has price $W(X)\log D$, where $W(X)$ is half
+the perimeter of the convex hull of $X$; and a label copied on $X$ can be
+copied to any point of the hull of $X$ at no cost.
+
+Let $S$ be a finite set of points of positive diameter, the controller, and
+let $H$ be its convex hull. Take two copies of the plane, the \emph{pages},
+identified along $S$. For a tensor $U$ on the pages, its \emph{twist}
+$\mathcal T_n(U)$ is obtained from $U^{\otimes n}$ by permuting the $n$
+copies by $\pi$ at the points of the second page and summing over $\pi$
+with $\pi$ copied on $S$; put $t_n(U)=J(\mathcal T_n(U))-W(S)\log n!$ and
+$t(U)=\lim t_n(U)/n$. For a wire $E$ of dimension $D$ from a point $K$ of
+the first page to a point $V$ of the second, $\mathcal T_n(E)$ is the
+tensor $T_n$ of Definition~\ref{def:tensor} for the alphabet $[D]$, with
+$Y$ at $K$, $\pi$ on $S$ and $\pi Y$ at $V$. The manuscript proves:
+\begin{enumerate}
+\item[(O1)] \emph{(Twist.)} The limit $t(U)$ exists. It is monotone under
+ restriction and additive on products with a tensor supported on one
+ page, where it agrees with $J$. If the full set of permutations is
+ replaced by a list of length $l$, with the list index copied on $S$ and
+ $W(S)\log l$ subtracted, the resulting value is at most $t_n(U)$.
+\item[(O2)] \emph{(Controlled vectors.)} Suppose $S$ lies in the closed
+ lower half-plane and contains the origin $O$, and let $a=(0,1)$. For
+ vectors $v_1,\dots,v_m\in\F_q^d$ placed at $a$ put
+ $X=\sum_{c=1}^m e_c^{\otimes S}\otimes v_c$. Then the supremum of
+ $(J(X)-W(S)\log m)/\log d$ over all such nonzero $X$ equals $1$.
+\item[(O3)] \emph{(Wire witness.)} In the situation of \emph{(O2)}, for the
+ wire $E$ between the two copies of $a$, $t(E)=2\log D$.
+\item[(O4)] \emph{(Reflected diagonals.)} If moreover $O$ is interior to
+ the interval $I$ spanned by the points of $S$ on the horizontal axis, and
+ $A$, $B$ are finite subsets of $I\times[0,\infty)$, then a label of
+ dimension $D$ on $A$ on the first page and on $B$ on the second has
+ $t=W(A\cup B')\log D$, where $B'$ is the mirror image of $B$.
+\end{enumerate}
+
+\begin{remark}[rotation]\label{rem:rot}
+Since $J$ depends only on distances and is homogeneous, and since copies of
+$\pi$ extend to $H$ at no cost, \emph{(O2)} and \emph{(O3)} apply to every
+point $p\notin H$: let $h$ be the nearest point of $H$, add it to $S$, and
+choose coordinates with origin $h$, vertical axis along $p-h$ and unit of length $|p-h|$. Then $S$
+lies in the closed lower half-plane. Hence the supremum in \emph{(O2)} for
+vectors placed at $p$ is $\dist(p,H)$, and the wire between the two copies
+of $p$ has $t=2\dist(p,H)\log D$.
+\end{remark}
+
+\subsection{The same distances in two spaces}
+Let the controller be $\{(-T,0),(T,0)\}$ and let both ends of the wire be
+at $a=(0,1)$. The three distances $2T$, $\sqrt{T^2+1}$, $\sqrt{T^2+1}$ are
+also those of a tripod with legs $T$, $T$ and $\sqrt{T^2+1}-T$, which is
+the tree of the quantum functional with these wire distances. In the plane
+the hull of the controller is a segment at distance $1$ from $a$. In the
+tripod it is the path through the centre, at distance $\sqrt{T^2+1}-T$.
+
+\begin{table}[h]
+\begin{tabular}{c|cc|cc}
+ & \multicolumn{2}{c|}{tripod (Theorem \ref{thm:tree})}
+ & \multicolumn{2}{c}{plane (\cite{OAR})}\\
+$T$ & distance to hull & value & distance to hull & value\\ \hline
+$0.5$ & $0.618$ & $1.236$ & $1$ & $2$\\
+$1$ & $0.414$ & $0.828$ & $1$ & $2$\\
+$3$ & $0.162$ & $0.325$ & $1$ & $2$\\
+$10$ & $0.050$ & $0.100$ & $1$ & $2$
+\end{tabular}
+\medskip
+\caption{Value per lane, in units of $\log q$, after subtracting the price
+$W(C)\log n!$ of the controller. In both columns it is twice the distance
+from the ends to the hull.}\label{tab:tripod}
+\end{table}
+
+So two prices that agree on every wire and every shared label among these
+three sites give $T_n$ different values. Restrictions cannot detect the
+difference: a lower bound obtained by exhibiting diagonals inside a tensor
+is at most the integral over the lines of the plane of the logarithm of the
+flattening rank across the line, because flattening ranks are monotone and
+multiplicative and the lines separating a set $X$ have measure $W(X)$. For
+the three sites above this integral is $W(C)\log n!$ plus the tripod value.
+
+\subsection{Proof of the two-ended wire witness}
+We follow the proof of \emph{(O3)} in \cite{OAR} and indicate the changes.
+By Remark~\ref{rem:rot}, after adding to $S$ the nearest points of $H$ to
+$K$ and to $V$, for every $\varepsilon>0$ there are families
+\[
+ X=\sum_{c=1}^{m_1}e_c^{\otimes S}\otimes v_c\quad\text{at }K,\qquad
+ X'=\sum_{c'=1}^{m_2}e_{c'}^{\otimes S}\otimes w_{c'}\quad\text{at }V,
+\]
+with $J(X)\ge W(S)\log m_1+(1-\varepsilon)\dist(K,H)\log d_1$ and
+$J(X')\ge W(S)\log m_2+(1-\varepsilon)\dist(V,H)\log d_2$. Replacing them by
+tensor powers and embedding the vectors in a larger space, we may assume
+$d_1=d_2=d$ up to a factor that disappears in the limit.
+
+\emph{Common labels.} Use the label set $[m_1]\times[m_2]$ for both ends:
+the label $(c,c')$ carries $v_c$ at $K$ and $w_{c'}$ at $V$. This replaces
+$X$ by $X\otimes\Delta_S(m_2)$ and $X'$ by $\Delta_S(m_1)\otimes X'$, and
+leaves the differences $J-W(S)\log(\text{number of labels})$ unchanged.
+
+\emph{Common type.} In the $l$-th powers, choose types $\tau_1$ of
+sequences in $[m_1]^l$ and $\tau_2$ in $[m_2]^l$ that are good for $X$ and
+$X'$ in the sense of \cite{OAR}, and use sequences of pairs whose joint
+type is the product type. For a fixed sequence of first components the
+compatible sequences of second components can be relabelled by a fixed
+set, so the part of $(X\otimes\Delta_S(m_2))^{\otimes l}$ of this joint type
+is the good part of $X^{\otimes l}$ times a diagonal on $S$, and similarly
+for $X'$.
+
+\emph{Matching.} Let $\mathcal A$ be the set of $d\times L$ matrices of
+full row rank over $\F_q$, with $L\ge2d$ the dimension of a block of lanes.
+For every label $(c,c')$ there is a bijection $\sigma$ of $\mathcal A$ with
+$A\,\sigma(A)^{\mathsf T}=v_c\,w_{c'}^{\mathsf T}$: the bipartite graph of
+pairs $(A,B)$ with $AB^{\mathsf T}=v_cw_{c'}^{\mathsf T}$ contains the edge
+$([I,0,0],[w_{c'}v_c^{\mathsf T},I,0])$ and is invariant under
+$(A,B)\mapsto(Ag,Bg^{-\mathsf T})$, so it is regular of positive degree and
+Hall's theorem applies. Pair the blocks with matrix $A$ and label $(c,c')$
+at the first end with the blocks with matrix $\sigma(A)$ and the same label
+at the second end, apply the block matrices at the two ends, and compare
+with the full list by \emph{(O1)}, exactly as in \cite{OAR}. Each paired
+wire of dimension $L$ becomes $v_c\otimes w_{c'}$, and the twisted wire
+restricts to a product of $|\mathcal A|$ copies of the good part of the
+family at $K$ and $|\mathcal A|$ copies of that at $V$. Therefore
+\[
+ t(E)\ \ge\ \bigl(\dist(K,H)+\dist(V,H)\bigr)\log D .
+\]
+On the other hand, copying $\pi$ to a point $h$ of $H$ and routing the wire
+through $h$ gives $t(E)\le(|K-h|+|h-V|)\log D$. If $h$ is the nearest point
+of $H$ to both $K$ and $V$, the two bounds agree. \qed
+
+The same construction with several families shows that $t$ is additive on
+products of wires between the two copies of several points.
+
+\subsection{The law and its status}\label{sec:open}
+
+\begin{conjecture}
+For every spectral point, realized in its complete space of nonpositive
+curvature \cite{OAE,OAR}, and every controller, the price per lane of a
+hidden permutation between a data site $K$ and an output site $V$ is
+$\log q$ times the length of the shortest path from $K$ to $V$ through the
+set of points where a copy of the permutation is free.
+\end{conjecture}
+
+The conjecture holds: for a one-point controller at every spectral point
+over every field (Theorem~\ref{thm:one}); for every controller at the
+quantum functionals of non-crossing families (Theorem~\ref{thm:tree}); and,
+given \cite{OAR}, in the Euclidean plane when $K$ and $V$ lie above the
+part of the controller on a line, by \emph{(O4)}, or have a common nearest
+point on the hull, by Proposition~\ref{prop:two}. The upper bound always
+holds, by copying the permutation to a point of the hull.
+
+What remains open in the plane is the case in which the shortest path
+through $H$ meets $H$ at a point that is the nearest point of neither end
+and the reflected segment does not cross the controller; for instance, a
+controller $[-T,T]$ on the horizontal axis, $K$ above it and $V$ beyond its
+right end. There the known bounds are
+\begin{align*}
+ t(E)&\ge\max\bigl(|K-V'|,\ \dist(K,H)+\dist(V,H)\bigr)\log D,\\
+ t(E)&\le\min_{h\in H}\bigl(|K-h|+|h-V|\bigr)\log D,
+\end{align*}
+where $V'$ is the mirror image of $V$. The first lower bound follows from
+\emph{(O4)} by enlarging the controller along the axis, since copying the
+permutation to further points cannot increase $t$.
+
+\begin{remark}
+The values at coincident ends do not determine the values at distinct
+ends by metric geometry alone. Glue two planes along the segment
+$H=[-T,T]\times\{0\}$ and insert a flat sector of angle $\pi-\vartheta$
+between a ray from the endpoint $e=(T,0)$ in the first plane and a ray from
+$e$ in the second. Let the two rays make angles $\alpha$, $\beta$ with the
+positive horizontal axis, and suppose
+\[
+ \vartheta=|\alpha-\beta|>0,\qquad\vartheta+|\alpha|+|\beta|\le\pi .
+\]
+The link of $e$ has no closed geodesic
+shorter than $2\pi$, so the space has nonpositive curvature. In it the two
+copies of every point $p$ are at distance $2\dist(p,H)$, as in
+Remark~\ref{rem:rot}, but points on the two rays are joined through the
+sector by a path shorter than the path through $e$. By
+Proposition~\ref{prop:two} that distance is strictly smaller than the
+price, so this space does not compute it. No argument of this kind is
+available in the open case.
+\end{remark}
+
+\section{Checks}\label{sec:checks}
+The repository
+\begin{center}
+\url{https://github.com/giuliohome/hidden-permutation-hub}
+\end{center}
+contains Python scripts without dependencies. They verify: Lemma~\ref{lem:indep} and the
+identity in its proof for eight shapes with up to six boxes, in
+characteristics $0$, $2$ and $3$; the flattening ranks of
+Lemma~\ref{lem:cut} for random role assignments, on several hundred cuts;
+Lemma~\ref{lem:span} on $3000$ random trees; the entropies of
+Lemma~\ref{lem:cut} against the logarithms of the ranks; the second and
+third moments of the spectrum of the controller in
+Theorem~\ref{thm:exact}; and the regularity of the bipartite graph used in
+the proof of Proposition~\ref{prop:two} in the smallest case.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ald} GPT-6 Astra, ChatGPT Pro Mode, Claude Opus 5.5 and Gemini 4
+ Neon (contributor F.~Alderliefste), \emph{Known explicit points of the
+ asymptotic spectrum give only tree metrics on wires, and the rank metric
+ that decides Anthropic's contracting hypothesis is CAT(0) but not
+ Euclidean}, Hexagon preprint hexagon:2612.01168v1, 2026.
+
+\bibitem{ALP} J.~Alman, B.~Li, K.~Pratt, \emph{The edge of the asymptotic
+ spectrum of tensors}, arXiv:2604.01386.
+
+\bibitem{Bun} P.~Buneman, \emph{The recovery of trees from measures of
+ dissimilarity}, in: Mathematics in the Archaeological and Historical
+ Sciences, Edinburgh University Press, 1971, 387--395.
+
+\bibitem{CM} M.~Christandl, G.~Mitchison, \emph{The spectra of quantum
+ states and the Kronecker coefficients of the symmetric group}, Comm.
+ Math. Phys. \textbf{261} (2006), 789--797.
+
+\bibitem{CVZ} M.~Christandl, P.~Vrana, J.~Zuiddam, \emph{Universal points
+ in the asymptotic spectrum of tensors}, J. Amer. Math. Soc. \textbf{36}
+ (2023); arXiv:1709.07851.
+
+\bibitem{COT} K.~Coulembier, V.~Ostrik, D.~Tubbenhauer, \emph{Growth rates
+ of the number of indecomposable summands in tensor powers},
+ arXiv:2301.00885.
+
+\bibitem{James} G.~D.~James, \emph{The Representation Theory of the
+ Symmetric Groups}, Lecture Notes in Mathematics 682, Springer, 1978.
+
+\bibitem{KW} M.~Keyl, R.~F.~Werner, \emph{Estimating the spectrum of a
+ density operator}, Phys. Rev. A \textbf{64} (2001), 052311.
+
+\bibitem{OAE} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum
+ of tensors}, preprint, November 24, 2026,
+ \url{https://github.com/openai/math}.
+
+\bibitem{OAR} OpenAI, \emph{The extended Riemann hypothesis for Dedekind
+ zeta functions}, preprint, December 11, 2026,
+ \url{https://github.com/openai/math}.
+
+\bibitem{Sagan} B.~E.~Sagan, \emph{The Symmetric Group}, 2nd ed., Graduate
+ Texts in Mathematics 203, Springer, 2001.
+
+\bibitem{Str} V.~Strassen, \emph{The asymptotic spectrum of tensors},
+ J. Reine Angew. Math. \textbf{384} (1988), 102--152.
+
+\bibitem{VZ} P.~Vrana, J.~Zuiddam, \emph{The asymptotic spectrum of tensors
+ is connected}, arXiv:2611.34664.
+
+\bibitem{Zhou} H.~Zhou, \emph{Asymptotic spectral geometry and the
+ complexity of tensors}, arXiv:2611.38525.
+
+\end{thebibliography}
+
+\end{document}
