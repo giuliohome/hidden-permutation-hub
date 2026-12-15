@@ -500,5 +500,5 @@ python scripts/run_all.py
 
 By the repository owner, written with the assistance of Claude (an AI model by Anthropic).
 Code under the MIT license ([LICENSE](LICENSE)); text under CC BY 4.0 ([LICENSE-TEXT.md](LICENSE-TEXT.md)).
-A draft of the paper was reviewed with a second model, Kimi K3.1 Pro, whose remarks led to corrections.
+A draft of the paper was reviewed with a second model, Kimi K3.1 Pro, whose remarks led to corrections. Section 5 with Theorem 3 was refereed afterwards by a separate instance of Claude (corrections followed) and then by Kimi K3.1 Pro, which reported no error.
 Corrections are welcome: please open an issue.
