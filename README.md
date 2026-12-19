@@ -478,6 +478,10 @@ It proves Theorem 3 from four hypotheses on the price, packaged as the structure
 theorems are `PlanePrice.price_eq_shortest_path` and `PlanePrice.price_eq_delta`, and `#print axioms`
 reports only `propext`, `Classical.choice` and `Quot.sound`.
 
+For version 4, [`lean/DueQuestioni.lean`](lean/DueQuestioni.lean) adds six conditional checks for
+Example 22 and Theorem 23. See the [Lean project](lean/README.md) for the hypotheses, scope and
+commands to reproduce the checks.
+
 ## Sources
 
 - OpenAI, *The extended Riemann hypothesis for Dedekind zeta functions*,

@@ -9,4 +9,4 @@ rev = "2dc7c52a612156bc7b283c0c429483a9529a5d29"
 
 [[lean_lib]]
 name = "PlanePrinciple"
-roots = ["PlanePrinciple"]
+roots = ["PlanePrinciple", "DueQuestioni"]

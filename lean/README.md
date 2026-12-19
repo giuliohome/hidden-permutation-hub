@@ -1,32 +1,52 @@
-# Lean verification of Theorem 3
+# Lean checks for *The price of a hidden permutation*
 
-`PlanePrinciple.lean` proves Theorem 3 of the paper (the principle in the plane for every
-controller) from four hypotheses on the normalized price, stated as the structure `PlanePrice`:
-the lower bound given by the identity list, the upper bound through any point of the hull, the
-lemma on a larger controller, and statement (O4) of the paper for an arbitrary line. These four
-hypotheses are what the paper takes from OpenAI's manuscript; they are not proved here. The docstring
-at the top of the file says exactly what is proved.
+The two files use Lean 4.37.0-rc1 and Mathlib at commit
+[`2dc7c52a6121`](https://github.com/leanprover-community/mathlib4/commit/2dc7c52a612156bc7b283c0c429483a9529a5d29).
+Section 7 of version 4 describes the scope of the checks.
 
-Main results: `PlanePrinciple.PlanePrice.price_eq_shortest_path` and
+## Theorem 3
+
+[`PlanePrinciple.lean`](PlanePrinciple.lean) deduces the shortest path formula
+from the four hypotheses in `PlanePrice`. They give a lower bound from the
+identity list, an upper bound through any point of the convex hull, a comparison
+with a larger controller and the reflected strip formula (O4). These hypotheses
+are inputs to the proof.
+
+The main results are `PlanePrinciple.PlanePrice.price_eq_shortest_path` and
 `PlanePrinciple.PlanePrice.price_eq_delta`.
 
-## Checking it
+## Example 22 and Theorem 23
 
-This folder is a Lake project: `lean-toolchain` (Lean 4 `v4.37.0-rc1`), `lakefile.toml` and
-`lake-manifest.json` pin Mathlib to the revision used for the check
-(`2dc7c52a612156bc7b283c0c429483a9529a5d29`). With `elan` installed, from this folder:
+[`DueQuestioni.lean`](DueQuestioni.lean) imports `PlanePrinciple` and checks
+six conditional deductions in the namespace `TwoQuestions`.
 
-```
+| Declaration | What it checks |
+|---|---|
+| `example22` | The final bound in Example 22 from the width and midpoint hypotheses |
+| `offset_margin` | The separation inequality for translated supports with distinct normals |
+| `small_fraction` | One positive step satisfying finitely many linear constraints |
+| `short_segment` | Extension of the comparison from a short reflected segment to the full wire |
+| `crossing` | The convexity argument for a segment meeting the hull |
+| `remove_loss` | Removal of the final error as the displacement tends to zero |
+
+The tensor constructions, the spectral selection, the construction of the
+enlarged controller and the limits in the number of lanes remain in the paper.
+The finite Python tests are separate from these Lean proofs.
+
+## Reproduce the checks
+
+With `elan` installed, run the following in this directory. The first command
+downloads the prebuilt Mathlib cache, which can require several gigabytes.
+
+```sh
 lake exe cache get
 lake build
+lake env lean DueQuestioni.lean
 ```
 
-The first command downloads the prebuilt Mathlib (several GB); the second compiles the file in a
-few seconds. The configuration was written after the check, which was run from a Lake project
-with the same Mathlib revision; other recent Mathlib revisions should work, with at most small
-changes of lemma names.
-
-To check the axioms, put the following in a file `Ax.lean` and run `lake env lean Ax.lean`:
+The last command prints the axioms used by the six new declarations. To
+inspect the two results for Theorem 3 as well, save this as `Ax.lean` in the
+same directory and run `lake env lean Ax.lean`.
 
 ```lean
 import PlanePrinciple
@@ -34,4 +54,5 @@ import PlanePrinciple
 #print axioms PlanePrinciple.PlanePrice.price_eq_delta
 ```
 
-Expected output: both depend on `[propext, Classical.choice, Quot.sound]` only.
+All eight declarations use only `propext`, `Classical.choice` and `Quot.sound`
+as axioms. The mathematical hypotheses appear as explicit parameters.

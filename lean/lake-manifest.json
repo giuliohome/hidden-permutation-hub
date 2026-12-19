@@ -10,7 +10,7 @@
       "rev": "2dc7c52a612156bc7b283c0c429483a9529a5d29",
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "master",
+      "inputRev": "2dc7c52a612156bc7b283c0c429483a9529a5d29",
       "inherited": false,
       "configFile": "lakefile.lean"
     },
@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "plane-principle",
+  "name": "«plane-principle»",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
