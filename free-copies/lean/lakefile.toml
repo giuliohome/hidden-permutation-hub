@@ -1,0 +1,12 @@
+name = "HiddenPermutationChecks"
+version = "0.1.0"
+defaultTargets = ["FreeCopies"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "2dc7c52a612156bc7b283c0c429483a9529a5d29"
+
+[[lean_lib]]
+name = "FreeCopies"
+roots = ["CubeMatching", "TwoSites", "TwoSitesFollowup"]
